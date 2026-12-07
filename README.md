@@ -40,6 +40,56 @@ rebuilds the implementation as hand-written modern CSS instead of Sass.
 The script is optional. Theme and reading mode work purely through attributes;
 the script only adds toggles, persistence, and dialog helpers.
 
+## Use from a CDN
+
+No install or build step is needed. Link the hosted files directly.
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/amirulabu/mirulcss@main/js/mirul.js"></script>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/amirulabu/mirulcss@main/css/mirul.min.css"
+/>
+```
+
+Load the script before the stylesheet if you want a saved
+`data-theme` / `data-reading` preference applied before first paint.
+
+Or with raw.githack:
+
+```html
+<script src="https://raw.githack.com/amirulabu/mirulcss/main/js/mirul.js"></script>
+<link rel="stylesheet" href="https://raw.githack.com/amirulabu/mirulcss/main/css/mirul.min.css" />
+```
+
+### CDN file URLs
+
+**jsDelivr**
+
+- Minified CSS:
+  <https://cdn.jsdelivr.net/gh/amirulabu/mirulcss@main/css/mirul.min.css>
+- Unminified CSS:
+  <https://cdn.jsdelivr.net/gh/amirulabu/mirulcss@main/css/mirul.css>
+- Script: <https://cdn.jsdelivr.net/gh/amirulabu/mirulcss@main/js/mirul.js>
+
+**raw.githack**
+
+- Minified CSS:
+  <https://raw.githack.com/amirulabu/mirulcss/main/css/mirul.min.css>
+- Unminified CSS:
+  <https://raw.githack.com/amirulabu/mirulcss/main/css/mirul.css>
+- Script: <https://raw.githack.com/amirulabu/mirulcss/main/js/mirul.js>
+
+`@main` always serves the latest commit. For production, pin a commit SHA or a
+release tag instead of `@main`, so a new commit cannot change your styles
+unexpectedly.
+
+### Preview the examples online
+
+- [Landing page](https://raw.githack.com/amirulabu/mirulcss/main/examples/index.html)
+- [Kitchen sink](https://raw.githack.com/amirulabu/mirulcss/main/examples/kitchen-sink.html)
+- [Reading mode](https://raw.githack.com/amirulabu/mirulcss/main/examples/reading.html)
+
 ## The three modes
 
 ### Automatic
