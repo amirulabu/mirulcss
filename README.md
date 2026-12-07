@@ -1,256 +1,288 @@
-<p>
-  <a href="https://picocss.com" target="_blank">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/picocss/pico/HEAD/.github/logo-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/picocss/pico/HEAD/.github/logo-light.svg">
-      <img alt="Pico CSS" src="https://raw.githubusercontent.com/picocss/pico/HEAD/.github/logo-light.svg" width="auto" height="60">
-    </picture>
-  </a>
-</p>
+# Mirul CSS
 
-[![Github release](https://img.shields.io/github/v/release/picocss/pico?color=0172ad&logo=github&logoColor=white)](https://github.com/picocss/pico/releases/latest)
-[![npm version](https://img.shields.io/npm/v/@picocss/pico?color=0172ad)](https://www.npmjs.com/package/@picocss/pico)
-[![License](https://img.shields.io/badge/license-MIT-%230172ad)](https://github.com/picocss/pico/blob/master/LICENSE.md)
-[![X (formerly Twitter)](https://img.shields.io/twitter/url/https/twitter.com/picocss.svg?style=social&label=Follow%20%40picocss)](https://x.com/picocss)
+A modern, class-light CSS framework for semantic HTML.
 
-## Pico CSS is no longer maintained
+Mirul CSS is an independent fork of [Pico CSS](https://picocss.com). It keeps
+Pico's best idea — write normal HTML and get a finished-looking page — and
+rebuilds the implementation as hand-written modern CSS instead of Sass.
 
-[v2.1.1](https://github.com/picocss/pico/releases/tag/v2.1.1) is the final release.
+- No preprocessor, no runtime, no build required to use it.
+- Cascade layers, OKLCH colors, `light-dark()`, `:has()`, `clamp()`, and
+  logical properties.
+- Automatic light/dark mode plus explicit overrides.
+- A built-in reading mode with a serif measure, warmer contrast, and quieter
+  chrome.
+- A kitchen-sink example covering the HTML and components it styles.
 
-**Why**<br>
-Today, AI can generate lightweight, standalone, accessible HTML with just the CSS it needs, so a Minimal CSS Framework for Semantic HTML matters less than it used to. To stay relevant, Pico CSS would need a full rewrite: plain modern CSS instead of Sass, built on features it doesn't use today (OKLCH colors, cascade layers, Popover, anchor positioning) with fallbacks for older browsers, and a native compiler that strips unused CSS and makes customization easy. That would be a different project. Pico CSS stays as it is.
-
-**What this means**
-- Nothing breaks. [npm](https://www.npmjs.com/package/@picocss/pico), the [jsDelivr CDN](https://www.jsdelivr.com/package/npm/@picocss/pico) and [picocss.com](https://picocss.com) stay online for the long term.
-- The repositories are archived. No new issues, PRs or releases.
-- Pico CSS is [MIT licensed](LICENSE.md). You're free to fork it and take it further. See [community forks](https://github.com/picocss/pico/forks).
-- The Pico CSS name and logo are not covered by the MIT license. Please give your fork its own name, so users don't confuse it with the original.
-
-**Thank you**<br>
-What started as a small side project ended up powering thousands of websites. Thank you to everyone who used it, opened issues, sent pull requests and wrote kind messages over the years.
-
----
-
-## Minimal CSS Framework for Semantic HTML
-
-A minimalist and lightweight starter kit that prioritizes semantic syntax, making every HTML element responsive and elegant by default.
-
-Write HTML, Add Pico CSS, and Voilà!
-
-## What’s new in v2?
-
-Pico v2.0 features better accessibility, easier customization with SASS, a complete color palette, a new group component, and 20 precompiled color themes totaling over 100 combinations accessible via CDN.
-
-[Read more](https://picocss.com/docs/v2)
-
-## A Superpowered HTML Reset
-
-With just the right amount of everything, Pico is great starting point for a clean and lightweight design system.
-
-- Class-light and Semantic
-- Great Styles with Just CSS
-- Responsive Everything
-- Light or Dark Mode
-- Easy Customization
-- Optimized Performance
-
-## Table of contents
-
-- [Quick start](#quick-start)
-- [Class-less version](#class-less-version)
-- [Limitations](#limitations)
-- [Documentation](#documentation)
-- [Browser Support](#browser-support)
-- [Contributing](#contributing)
-- [Copyright and license](#copyright-and-license)
+> Mirul CSS is not affiliated with Pico CSS. The Pico CSS logo is not used here.
+> The original project is MIT licensed; see [License](#license).
 
 ## Quick start
 
-There are 4 ways to get started with pico.css:
-
-### Install manually
-
-[Download Pico](https://github.com/picocss/pico/archive/refs/heads/main.zip) and link `/css/pico.min.css` in the `<head>` of your website.
-
 ```html
-<link rel="stylesheet" href="css/pico.min.css">
-```
-
-### Usage from CDN
-
-Alternatively, you can use [jsDelivr CDN](https://www.jsdelivr.com/package/npm/@picocss/pico) to link pico.css.
-
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
-```
-
-### Install with NPM
-
-```shell
-npm install @picocss/pico
-```
-
-Or
-
-```shell
-yarn add @picocss/pico
-```
-
-Then, import Pico into your SCSS file with [@use](https://sass-lang.com/documentation/at-rules/use):
-
-```SCSS
-@use "pico";
-```
-
-### Install with Composer
-
-```shell
-composer require picocss/pico
-```
-
-### Starter HTML template
-
-```HTML
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light dark">
-    <link rel="stylesheet" href="css/pico.min.css">
-    <title>Hello world!</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/mirul.css" />
+    <script src="js/mirul.js"></script>
   </head>
   <body>
     <main class="container">
-      <h1>Hello world!</h1>
+      <h1>Hello, semantic HTML.</h1>
+      <p>Mirul styles it.</p>
     </main>
   </body>
 </html>
 ```
 
-## Class-less version
+The script is optional. Theme and reading mode work purely through attributes;
+the script only adds toggles, persistence, and dialog helpers.
 
-Pico provides a `.classless` version.
+## The three modes
 
-In this version, `<header>`, `<main>`, and `<footer>` inside `<body>` act as containers to define a centered or a fluid viewport.
+### Automatic
 
-Use the default `.classless` version if you need centered viewports:
+By default the page follows the operating system:
 
-```html
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css"
-/>
+```css
+:root {
+  color-scheme: light dark;
+}
 ```
 
-Or use the `.fluid.classless` version if you need a fluid container:
+Every color token uses `light-dark()`, so there is one palette definition rather
+than two duplicated themes.
+
+### Light or dark
+
+Force a theme by putting `data-theme` on `<html>`:
 
 ```html
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.fluid.classless.min.css"
->
+<html lang="en" data-theme="light"></html>
 ```
 
-Then just write pure HTML, and it should look great:
+Use `data-theme="dark"` for the dark palette.
+
+Remove the attribute to return to automatic mode. The bundled script stores the
+choice under `mirul-theme` and respects `prefers-color-scheme` while in automatic
+mode.
+
+Apply `data-theme` to `<html>`. Nested theme scopes are not supported: tokens
+are resolved once at the root because they use `light-dark()`.
 
 ```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light dark">
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css"
-    >
-    <title>Hello, world!</title>
-  </head>
-  <body>
-    <main>
-      <h1>Hello, world!</h1>
-    </main>
-  </body>
-</html>
+<select data-theme-select>
+  <option value="auto">Auto</option>
+  <option value="light">Light</option>
+  <option value="dark">Dark</option>
+</select>
+
+<button type="button" data-theme-toggle>Toggle dark mode</button>
 ```
 
-## Limitations
+### Reading mode
 
-Pico CSS can be used without custom CSS for quick or small projects. However, it’s designed as a starting point, like a “reset CSS on steroids”. As Pico does not integrate any helpers or utilities `.classes`, this minimal CSS framework requires SCSS or CSS knowledge to build large projects.
+Add the `data-reading` attribute to `<html>`:
 
-[Read more](https://picocss.com/docs/usage-scenarios)
+```html
+<html lang="en" data-reading></html>
+```
 
-## Documentation
+Reading mode changes the typography and layout tokens: a serif stack, 1.75
+leading, a `68ch` measure, a warmer paper tint, and a warmer accent. It also
+hides anything marked `data-reading-hide` and flattens card borders and shadows.
 
-**Getting started**
+```html
+<header data-reading-hide>...</header>
+<main>...</main>
+<footer data-reading-hide>...</footer>
 
-- [Quick start](https://picocss.com/docs)
-- [Version picker `New`](https://picocss.com/docs/version-picker)
-- [Color schemes](https://picocss.com/docs/color-schemes)
-- [Class-less version](https://picocss.com/docs/classless)
-- [Conditional styling `New`](https://picocss.com/docs/conditional)
-- [RTL](https://picocss.com/docs/rtl)
+<button type="button" data-reading-toggle>Reading mode</button>
+```
 
-**Customization**
+The mode and the theme are orthogonal. A dark reading mode works exactly as you
+would expect.
 
-- [CSS Variables](https://picocss.com/docs/css-variables)
-- [Sass](https://picocss.com/docs/sass)
-- [Colors `New`](https://picocss.com/docs/colors)
+## JavaScript API
 
-**Layout**
+The script is a small progressive enhancement, not a framework:
 
-- [Container](https://picocss.com/docs/container)
-- [Landmarks & section](https://picocss.com/docs/landmarks-section)
-- [Grid](https://picocss.com/docs/grid)
-- [Overflow auto `New`](https://picocss.com/docs/overflow-auto)
+```js
+Mirul.theme.get(); // "auto" | "light" | "dark"
+Mirul.theme.effective(); // "light" | "dark"
+Mirul.theme.set("dark"); // persist + apply
+Mirul.theme.toggle(); // flip light/dark
+Mirul.theme.auto(); // follow the OS again
 
-**Content**
+Mirul.reading.get(); // boolean
+Mirul.reading.set(true); // persist + apply
+Mirul.reading.toggle();
 
-- [Typography](https://picocss.com/docs/typography)
-- [Link](https://picocss.com/docs/link)
-- [Button](https://picocss.com/docs/button)
-- [Table](https://picocss.com/docs/table)
+Mirul.dialog.open("#my-dialog");
+Mirul.dialog.close("#my-dialog");
+```
 
-**Forms**
+Events are dispatched on `document`:
 
-- [Overview](https://picocss.com/docs/forms)
-- [Input](https://picocss.com/docs/forms/input)
-- [Textarea](https://picocss.com/docs/forms/textarea)
-- [Select](https://picocss.com/docs/forms/select)
-- [Checkboxes](https://picocss.com/docs/forms/checkboxes)
-- [Radios](https://picocss.com/docs/forms/radios)
-- [Switch](https://picocss.com/docs/forms/switch)
-- [Range](https://picocss.com/docs/forms/range)
+```js
+document.addEventListener("mirul:themechange", (event) => {
+  console.log(event.detail.theme, event.detail.effective);
+});
 
-**Components**
+document.addEventListener("mirul:readingchange", (event) => {
+  console.log(event.detail.reading);
+});
+```
 
-- [Accordion](https://picocss.com/docs/accordion)
-- [Card](https://picocss.com/docs/card)
-- [Dropdown](https://picocss.com/docs/dropdown)
-- [Group `New`](https://picocss.com/docs/group)
-- [Loading](https://picocss.com/docs/loading)
-- [Modal](https://picocss.com/docs/modal)
-- [Nav](https://picocss.com/docs/nav)
-- [Progress](https://picocss.com/docs/progress)
-- [Tooltip](https://picocss.com/docs/tooltip)
+Markup hooks:
 
-**About**
+| Attribute                | Behaviour                                          |
+| ------------------------ | -------------------------------------------------- |
+| `data-theme-select`      | A `<select>` with `auto`, `light`, `dark` options. |
+| `data-theme-toggle`      | Cycles between light and dark.                     |
+| `data-theme-set="light"` | Sets a specific theme.                             |
+| `data-reading-toggle`    | Toggles reading mode.                              |
+| `data-dialog-open="#id"` | Calls `showModal()` on the dialog.                 |
+| `data-dialog-close`      | Closes the nearest dialog.                         |
 
-- [What’s new in v2?](https://picocss.com/docs/v2)
-- [Mission](https://picocss.com/docs/mission)
-- [Usage scenarios](https://picocss.com/docs/usage-scenarios)
-- [Brand](https://picocss.com/docs/brand)
-- [Built With](https://picocss.com/docs/built-with)
+## What is included
 
-## Browser Support
+- Semantic typography: headings, `hgroup`, lists, description lists, quotes,
+  addresses, inline semantics, code, tables, figures, and media.
+- Forms: every common input type, select, datalist, textarea, file, color,
+  range, checkboxes, radios, switches, fieldsets, validation states, and helper
+  text.
+- Components: cards, accordions, dropdowns, navigation, breadcrumbs, button
+  groups, search groups, progress, meters, loading states, native dialogs, and
+  tooltips.
+- Layout: `.container`, `.container-fluid`, `.grid`, `.overflow-auto`, and
+  semantic landmarks.
+- Utilities: `.visually-hidden`, `.text-center`, `.text-muted`, reduced motion,
+  higher contrast, forced colors, and print styles.
 
-Pico CSS is designed and tested for the latest stable Chrome, Firefox, Edge, and Safari releases. It does not support any version of IE, including IE 11.
+The full list is in [`examples/kitchen-sink.html`](examples/kitchen-sink.html).
 
-## Contributing
+## Customization
 
-Contributions are closed. This repository is archived.
+All design decisions are tokens. Change the accent hue and chroma to re-tint the
+framework:
 
-## Copyright and license
+```css
+:root {
+  --m-hue: 20;
+  --m-chroma: 0.18;
+}
+```
 
-Licensed under the [MIT License](https://github.com/picocss/pico/blob/master/LICENSE.md).
+Other useful tokens:
+
+```css
+:root {
+  --m-content-width: 80rem;
+  --m-reading-width: 70ch;
+  --m-font-sans: "Inter", system-ui, sans-serif;
+  --m-font-serif: "Source Serif 4", Georgia, serif;
+  --m-border-radius: 0.5rem;
+  --m-spacing: 1.25rem;
+  --m-grid-min: 12rem;
+}
+```
+
+Cascade layers keep overrides predictable:
+
+```css
+@layer mirul.overrides {
+  .my-card {
+    border-color: var(--m-primary);
+  }
+}
+```
+
+Layer order: `reset`, `tokens`, `base`, `layout`, `forms`, `components`,
+`utilities`, `reading`, `overrides`. Unlayered author CSS still wins over all
+layered styles, as usual.
+
+## Examples
+
+```sh
+npm install
+npm run dev
+```
+
+Then open <http://localhost:4173/examples/>.
+
+- [`examples/index.html`](examples/index.html) — overview and live mode switcher.
+- [`examples/kitchen-sink.html`](examples/kitchen-sink.html) — every element and
+  component.
+- [`examples/reading.html`](examples/reading.html) — a long-form article in
+  reading mode.
+
+## Build
+
+The source is plain CSS. The only build step minifies it:
+
+```sh
+npm run build
+```
+
+This writes `css/mirul.min.css` from `css/mirul.css` with Lightning CSS. No
+preprocessor, no source maps, no transpilation of modern features.
+
+## Browser support
+
+Mirul targets current evergreen browsers and uses Baseline 2024/2025 features:
+
+- Cascade layers, `:has()`, OKLCH, `color-mix()`, and `light-dark()`.
+- `::details-content` for accordion animation, with a graceful fallback.
+- Native `<dialog>`, `@starting-style`, and `transition-behavior:
+allow-discrete`.
+- `field-sizing: content` and `interpolate-size` as progressive enhancements.
+
+Older browsers are not a target. They get a degraded page rather than an
+IE-era fallback layer.
+
+## Differences from Pico CSS
+
+- Plain modern CSS instead of Sass. The old `/scss` source and precompiled
+  output are gone.
+- CSS variables use the `--m-` prefix instead of `--pico-`.
+- Light and dark are defined once with `light-dark()` instead of duplicated
+  theme blocks.
+- Accent variants come from `--m-hue` / `--m-chroma` instead of 20 precompiled
+  color themes.
+- Checkboxes, radios, and ranges use native controls with `accent-color`.
+- Modals use native `<dialog>` and `::backdrop` instead of full-screen styled
+  dialogs and JS open/close classes.
+- `.grid` is auto-responsive with `auto-fit` instead of switching at a
+  breakpoint.
+- Additions: reading mode, `.card` alias, `.small` / `.large` buttons,
+  `.visually-hidden`, theme/reading persistence, and a dependency-free demo
+  server.
+
+## Project structure
+
+```
+css/
+  mirul.css        authored, plain modern CSS
+  mirul.min.css    generated by `npm run build`
+js/
+  mirul.js         theme, reading mode, dialog helpers
+examples/
+  index.html
+  kitchen-sink.html
+  reading.html
+  example.css
+  example.js
+  assets/
+scripts/
+  build.mjs        minify
+  serve.mjs        zero-dependency static server
+```
+
+## License
+
+MIT. Mirul CSS is a fork of Pico CSS v2.1.1, copyright 2019–2025 Lucas
+Larroche and Pico CSS contributors, also MIT licensed. See
+[`LICENSE.md`](LICENSE.md).

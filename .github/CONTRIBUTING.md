@@ -1,22 +1,35 @@
-# Contributing to Pico
+# Contributing
 
-Thanks for your interest in contributing to Pico CSS! Please take a moment to review this document before submitting a [bug report](https://github.com/picocss/pico/issues) or a [pull request](https://github.com/picocss/pico/pulls).
+Mirul CSS is a small fork. Keep changes focused and easy to review.
 
-## Bug reports
+## Ground rules
 
-The [issue tracker]((https://github.com/picocss/pico/issues)) is the preferred channel for bug reports, but please respect the following restrictions:
-- Please do not use the issue tracker for personal support requests. [Open a question in our discussion forums](https://github.com/picocss/pico/discussions/categories/help) instead.
-- Please do not use the issue tracker for feature requests.  Instead, use our discussion forums to [suggest any ideas](https://github.com/picocss/pico/discussions/categories/ideas) you have.
+- The source is `css/mirul.css`. Edit that file, not the generated
+  `css/mirul.min.css`.
+- Use modern CSS directly. Do not add a preprocessor.
+- Prefer element selectors and semantic HTML. Add a class only when there is no
+  honest element for the job.
+- Keep specificity low with `:where()`.
+- Use existing tokens instead of hard-coded colors and spacing.
+- Test in light, dark, and reading mode, at narrow and wide widths.
 
-## Pull requests
+## Before opening a change
 
-Good pull requests, patches, improvements, and new features are a fantastic help.
+```sh
+npm install
+npm run build
+npm run dev
+```
 
-**Please ask before starting work on any significant new features.**
-We recommend that you first [suggest your feature idea in our discussion forums](https://github.com/picocss/pico/discussions/categories/ideas).
+Then check the three example pages:
 
-[`dev`](https://github.com/picocss/pico/tree/dev) branch is open for pull requests on `v2`.
+- <http://localhost:4173/examples/>
+- <http://localhost:4173/examples/kitchen-sink.html>
+- <http://localhost:4173/examples/reading.html>
 
-[`v1-dev`](https://github.com/picocss/pico/tree/v1-dev) branch is open to pull requests on `v1`.
+Include the manual checks you ran in the pull request description.
 
-**Do not edit [`/css`](https://github.com/picocss/pico/tree/master/css) files directly.** Edit the source files in [`/scss`](https://github.com/picocss/pico/tree/master/scss), then recompile the [`/css`](https://github.com/picocss/pico/tree/master/css) files with `yarn build`.
+## Commit style
+
+Conventional commits: `feat:`, `fix:`, `docs:`, `refactor:`, `chore:`. Keep each
+commit to one logical change.
