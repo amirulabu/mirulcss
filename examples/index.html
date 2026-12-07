@@ -6,9 +6,9 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Mirul CSS — a modern, class-light CSS framework for semantic HTML. Forked from Pico CSS, rebuilt on modern CSS."
+      content="Mirul CSS is a modern, class-light CSS framework for semantic HTML. A fork of Pico CSS, rebuilt in plain CSS."
     />
-    <title>Mirul CSS — semantic HTML, modern CSS</title>
+    <title>Mirul CSS: semantic HTML, modern CSS</title>
     <script src="../js/mirul.js"></script>
     <link rel="stylesheet" href="../css/mirul.css" />
     <link rel="stylesheet" href="example.css" />
@@ -59,13 +59,13 @@
 
     <main id="main" class="demo-main">
       <section class="demo-hero">
-        <p class="demo-kicker">A Pico CSS fork, rebuilt on modern CSS</p>
-        <h1>Semantic HTML. Modern CSS. Three ways to read.</h1>
+        <p class="demo-kicker">A Pico CSS fork, rebuilt in plain CSS</p>
+        <h1>Semantic HTML, modern CSS, and three ways to read it.</h1>
         <p class="demo-lead">
-          Mirul CSS keeps Pico's class-light, semantic-HTML spirit and replaces the Sass build with
-          hand-written CSS: cascade layers, OKLCH, logical properties,
-          <code>:has()</code>, and <code>light-dark()</code>. Light, dark, and a quiet reading mode
-          are built in.
+          Mirul CSS is a fork of Pico CSS. It keeps the same approach. Write normal HTML, link one
+          stylesheet, and the page looks finished. The old Sass build is now plain CSS built on
+          cascade layers, OKLCH colors, <code>:has()</code>, and <code>light-dark()</code>. Light
+          mode, dark mode, and reading mode all come from the same stylesheet.
         </p>
         <div class="demo-actions-row">
           <a role="button" href="kitchen-sink.html"> Open the kitchen sink </a>
@@ -86,18 +86,18 @@
           <article class="card">
             <header><h3>Modern core</h3></header>
             <p class="demo-muted">
-              One plain CSS file. Logical properties,
-              <code>clamp()</code> type, <code>color-mix()</code>, and <code>:where()</code> for low
-              specificity. No preprocessor, no runtime.
+              One CSS file. It uses logical properties, <code>clamp()</code> for type,
+              <code>color-mix()</code> for derived colors, and <code>:where()</code> to keep
+              selectors easy to override. No preprocessor and no runtime.
             </p>
           </article>
 
           <article class="card">
             <header><h3>Light and dark</h3></header>
             <p class="demo-muted">
-              Every color is defined once with <code>light-dark()</code>. Follows the OS by default;
-              <code>data-theme="light|dark"</code> overrides it. The bundled script remembers the
-              choice.
+              Every color has one definition with <code>light-dark()</code>. The page follows the OS
+              by default. <code>data-theme="light|dark"</code> overrides it, and the optional script
+              remembers your choice.
             </p>
           </article>
 
@@ -105,23 +105,23 @@
             <header><h3>Reading mode</h3></header>
             <p class="demo-muted">
               Add <code>data-reading</code> to <code>&lt;html&gt;</code>. The page switches to a
-              serif, 68ch column with warmer contrast and calmer chrome. Toggle it with one button
-              or the JS API.
+              serif 68ch column, warms the background, and hides navigation you mark with
+              <code>data-reading-hide</code>. Use the button or the JS API to toggle it.
             </p>
           </article>
 
           <article class="card">
             <header><h3>Everyday components</h3></header>
             <p class="demo-muted">
-              Cards, accordions, dropdowns, nav, breadcrumbs, groups, modals, progress, tooltips,
-              loading states, tables, and the full range of form controls.
+              Cards, accordions, dropdowns, navigation, breadcrumbs, groups, modals, progress,
+              tooltips, loading states, tables, and the common form controls.
             </p>
           </article>
 
           <article class="card">
             <header><h3>Still Pico-shaped</h3></header>
             <p class="demo-muted">
-              Same class-light markup style: <code>article</code> cards,
+              The markup stays class-light: <code>article</code> for cards,
               <code>details.dropdown</code>, <code>role="group"</code>, <code>data-tooltip</code>,
               and native <code>dialog</code>.
             </p>
@@ -130,9 +130,8 @@
           <article class="card">
             <header><h3>Accessible defaults</h3></header>
             <p class="demo-muted">
-              Visible focus rings, native form controls with
-              <code>accent-color</code>, reduced-motion support, higher-contrast mode, forced-colors
-              fallbacks, and print styles.
+              Focus rings, native form controls with <code>accent-color</code>, reduced motion,
+              higher contrast, forced-colors fallbacks, and print styles.
             </p>
           </article>
         </div>
@@ -141,16 +140,15 @@
       <section class="demo-section" aria-labelledby="modes">
         <h2 id="modes">Try the three modes</h2>
         <p class="demo-muted">
-          Use the theme menu in the header, or trigger reading mode here. Reading mode is pure CSS;
-          JavaScript only flips the attribute and remembers it.
+          Use the theme menu in the header, or turn reading mode on here. The CSS does the work. The
+          script flips the attribute and saves the choice.
         </p>
 
         <div class="demo-cols">
           <article class="card">
             <header><h3>Light</h3></header>
             <p class="demo-muted">
-              Set <code>data-theme="light"</code> to force the light palette, independent of the
-              operating system.
+              <code>data-theme="light"</code> forces the light palette, even when the OS is dark.
             </p>
             <button type="button" class="outline" data-theme-set="light">Use light</button>
           </article>
@@ -158,8 +156,8 @@
           <article class="card">
             <header><h3>Dark</h3></header>
             <p class="demo-muted">
-              Set <code>data-theme="dark"</code>. Native controls and scrollbars follow because
-              <code>color-scheme</code> changes too.
+              <code>data-theme="dark"</code> forces the dark palette. Native controls and scrollbars
+              follow because <code>color-scheme</code> changes too.
             </p>
             <button type="button" class="outline" data-theme-set="dark">Use dark</button>
           </article>
@@ -167,8 +165,8 @@
           <article class="card">
             <header><h3>Reading</h3></header>
             <p class="demo-muted">
-              Toggle <code>data-reading</code>. Serif type, looser leading, a narrower measure, and
-              a warm paper tint.
+              <code>data-reading</code> switches to serif type, a narrower line length, and a warm
+              background.
             </p>
             <button type="button" class="outline" data-reading-toggle>Toggle reading</button>
           </article>
@@ -178,8 +176,8 @@
       <section class="demo-section" aria-labelledby="palette">
         <h2 id="palette">Palette</h2>
         <p class="demo-muted">
-          The palette is OKLCH. Change <code>--m-hue</code> and <code>--m-chroma</code> to re-tint
-          the whole framework.
+          The palette is OKLCH. Change <code>--m-hue</code> and <code>--m-chroma</code> to change
+          the accent across the framework.
         </p>
         <div class="demo-swatches">
           <div class="demo-swatch">
@@ -216,8 +214,8 @@
   &lt;head&gt;
     &lt;meta charset="utf-8" /&gt;
     &lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;
-    &lt;link rel="stylesheet" href="css/mirul.css" /&gt;
     &lt;script src="js/mirul.js"&gt;&lt;/script&gt;
+    &lt;link rel="stylesheet" href="css/mirul.css" /&gt;
   &lt;/head&gt;
   &lt;body&gt;
     &lt;main class="container"&gt;
@@ -227,8 +225,8 @@
   &lt;/body&gt;
 &lt;/html&gt;</code></pre>
         <p class="demo-code-note">
-          The script is optional. Theme and reading mode work purely with the attributes; JavaScript
-          only adds remembering, toggles, and dialog helpers.
+          The script is optional. The CSS modes work from attributes alone. The script adds the
+          toggles, remembers the choice, and opens dialogs.
         </p>
       </section>
     </main>

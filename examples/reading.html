@@ -6,9 +6,9 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Mirul CSS reading mode demo: a long-form article with a serif measure, warmer contrast, and a quiet layout."
+      content="Mirul CSS reading mode demo: a long-form article with a serif column, warmer colors, and fewer page controls."
     />
-    <title>Reading mode — Mirul CSS</title>
+    <title>Reading mode | Mirul CSS</title>
     <script src="../js/mirul.js"></script>
     <link rel="stylesheet" href="../css/mirul.css" />
     <link rel="stylesheet" href="example.css" />
@@ -61,7 +61,7 @@
     <main id="main" class="demo-reader">
       <article class="demo-article">
         <header class="demo-article__header">
-          <p class="demo-kicker">Essay · 8 min read</p>
+          <p class="demo-kicker">Essay · 5 min read</p>
           <h1>Reading is a design decision</h1>
           <p class="demo-article__meta">
             <span>
@@ -76,37 +76,35 @@
         </header>
 
         <p class="demo-article__lede">
-          A framework is not finished when it styles a button. It is finished when a person can sit
-          down, read a long page, and forget that a framework was involved.
+          A framework can style a button and still fail at the thing many pages are for. Reading. I
+          wanted a reading mode that changes how the page behaves. Color is only one part of it.
         </p>
 
         <p>
-          Most CSS frameworks optimise for the first five minutes: a landing page, a form, a
-          dashboard card. That is a reasonable place to start. But the web is also full of essays,
-          documentation, changelogs, policies, and explanations that people read for twenty minutes
-          at a time. Those pages need a different posture.
+          Most CSS frameworks get tested on a landing page. A form, a card, a hero. That makes
+          sense. It is also a narrow test. Documentation, changelogs, essays, and policy pages are
+          read for twenty minutes at a time. A layout that looks good in a screenshot can be
+          miserable after the third paragraph.
         </p>
 
         <p>
-          Mirul CSS treats reading as a first-class mode, not a theme. A theme changes color. A
-          reading mode changes the relationship between the reader and the page: the measure, the
-          typeface, the leading, the amount of chrome, and the softness of the contrast.
+          Mirul CSS has a reading mode. You turn it on with <code>data-reading</code> on
+          <code>&lt;html&gt;</code>. The theme does not change. You can read in light mode, dark
+          mode, or a dark reading mode. The two attributes do different jobs and do not fight each
+          other.
         </p>
 
-        <h2>Why reading mode is not just a dark mode</h2>
+        <h2>Reading mode is not a theme</h2>
 
         <p>
-          Dark mode answers “what color is the light?” Reading mode answers “how much of this page
-          deserves attention?” They are orthogonal. You can read in light mode, dark mode, or
-          reading mode. You can also read in a dark reading mode, which is the combination most
-          people actually want at 11pm.
+          Dark mode answers one question. Which colors? Reading mode answers another. How much of
+          this page should I look at? It changes the font, the line length, the line height, the
+          background, and the amount of navigation on screen.
         </p>
 
         <p>
-          That orthogonality is why the implementation uses an attribute rather than a second theme
-          namespace. The theme controls
-          <code>color-scheme</code>. Reading mode controls typography, layout, and a small set of
-          surface tokens:
+          The implementation follows that split. The theme sets <code>color-scheme</code>. Reading
+          mode sets typography and layout tokens. The markup is one attribute on the root element:
         </p>
 
         <pre tabindex="0"><code>&lt;html lang="en" data-theme="dark" data-reading&gt;
@@ -114,30 +112,43 @@
 &lt;/html&gt;</code></pre>
 
         <p>
-          The theme script toggles the attributes and stores the choice. The CSS does the rest. If
-          JavaScript never loads, the page is still readable. It simply follows the operating system
-          and stays in the normal layout.
+          The script toggles the attribute and saves the choice. The CSS does the rest. If the
+          script fails to load, the page still renders. You just do not get the toggle or the saved
+          preference.
         </p>
 
         <blockquote class="demo-pullquote">
           <p>
-            A good reading mode removes decisions. It does not add a toolbar with twelve typography
-            settings. It picks a measure, a face, and a rhythm, and then gets out of the way.
+            A reading mode should make a decision for you. Mine picks a line length, a font, and a
+            line height, then gets out of the way. If I wanted twelve sliders, I would use a design
+            tool.
           </p>
         </blockquote>
 
-        <h2>The measure is the main character</h2>
+        <h2>Start with the line length</h2>
 
         <p>
-          The single biggest improvement to long-form text is a narrower measure. Around 65–75
-          characters per line is the usual sweet spot. Too wide, and the eye loses its place on the
-          return sweep. Too narrow, and the text feels like a poem that has been put in a vice.
+          The quickest way to make long text worse is to let it span the window. At 1400px, a
+          paragraph can run 180 characters. The eye loses its place on the way back. Most people do
+          not notice why they are tired, only that the page is tiring.
         </p>
 
         <p>
-          Mirul uses <code>68ch</code> in reading mode. The unit matters: it scales with the
-          typeface and the body size, so the measure survives a change of font or a user’s zoom
-          level. A fixed pixel width would not.
+          Mirul uses <code>68ch</code> in reading mode. I picked <code>ch</code> instead of pixels
+          because it follows the font. Change the body size or the typeface and the line length
+          stays about the same. A pixel width would drift. Zoom is the other test.
+          <code>68ch</code> still holds when the reader makes the text bigger.
+        </p>
+
+        <p>
+          A range of 65 to 75 characters is a common target. I would not treat that as law. A
+          technical document full of long identifiers needs more room. A poem needs less.
+          <code>68ch</code> is a decent default.
+        </p>
+
+        <p>
+          The narrow column applies to the main element and the <code>.container</code> class.
+          Reading mode also flattens cards, so the text is not boxed inside three borders.
         </p>
 
         <figure>
@@ -146,49 +157,58 @@
             alt="Diagram showing semantic HTML, modern CSS, and three presentation modes"
           />
           <figcaption>
-            The layout is a consequence of the content. Semantic HTML gives the styles something
-            honest to work with.
+            Semantic HTML gives the styles something to work with. The layout follows the content.
           </figcaption>
         </figure>
 
-        <h3>Type, leading, and temperature</h3>
+        <h3>Type, leading, and a warmer background</h3>
 
         <p>
-          Reading mode switches the sans-serif stack for a serif stack, raises the line height to
-          1.75, and warms the background a few degrees toward paper. None of these choices are
-          mandatory for readability, but together they signal that the page is a place to stay
-          rather than a screen to scan.
+          Reading mode switches to a serif stack, raises the line height to 1.75, and warms the
+          background. The serif marks the mode, but it is also practical. At 17px with a long line,
+          the extra stroke contrast helps some readers keep their place. The line height gives the
+          eye room to return.
         </p>
 
         <p>
-          The accent also warms. In the normal theme the accent is a cool indigo. In reading mode it
-          shifts toward a clay tone. The shift is small enough to keep the brand recognisable and
-          large enough to make the page feel quieter.
+          The warm background is not a claim that paper is better for your eyes. It makes the mode
+          visibly different. The normal theme is cool blue. Reading mode is clay and cream. You can
+          override the tokens if you want a plain white page.
         </p>
 
-        <h2>What gets hidden, and what does not</h2>
+        <p>
+          The accent warms too. It is a small shift. The page stays recognizable without leaving a
+          bright blue button in the middle of an essay.
+        </p>
+
+        <h2>What gets hidden</h2>
 
         <p>
-          Reading mode hides chrome that competes with the text: the top bar, the footer, sidebars,
-          and anything marked <code>data-reading-hide</code>. It keeps the article, its metadata,
-          and a single floating exit button. The exit button is deliberately outside the hidden
-          chrome; a mode you cannot leave is a trap, not a feature.
+          Reading mode hides anything marked <code>data-reading-hide</code>. In this demo that
+          covers the top bar, the footer, and the page navigation. It keeps the article, the author,
+          the date, and a floating exit button. The exit button sits outside the hidden navigation
+          on purpose. A mode you cannot leave is not a mode. It is a trap.
+        </p>
+
+        <p>
+          The mode also leaves the document title and main heading alone. Hiding them would make the
+          page prettier in a screenshot and worse to use.
         </p>
 
         <ul>
-          <li>Hide navigation and page chrome that repeat on every screen.</li>
-          <li>Keep the author, date, and reading time: they are part of the text.</li>
+          <li>Hide navigation and other controls that repeat on every screen.</li>
+          <li>Keep the author, date, and reading time. They are part of the text.</li>
           <li>Keep a visible way out.</li>
-          <li>Do not hide the document title or the main heading.</li>
+          <li>Do not hide the title or the main heading.</li>
           <li>Do not remove focus styles to make the page look calmer.</li>
         </ul>
 
-        <h2>A small CSS surface</h2>
+        <h2>A small CSS layer</h2>
 
         <p>
-          The reading layer is intentionally thin. It changes tokens, flattens card borders and
-          shadows, constrains the measure, and hides opt-in chrome. Everything else is inherited
-          from the base layer.
+          The reading layer is thin. It changes tokens, removes card borders and shadows, limits the
+          line length, and hides elements marked <code>data-reading-hide</code>. Everything else
+          comes from the base layer.
         </p>
 
         <pre tabindex="0"><code>:root[data-reading] {
@@ -204,42 +224,49 @@
 }</code></pre>
 
         <p>
-          Notice that the reading layer does not rewrite every component. Cards become flat; the
-          rest already works. This is the advantage of building on tokens and cascade layers instead
-          of a pile of component overrides.
+          The reading layer does not rewrite every component. Cards lose their borders and shadows.
+          Paragraphs get a max width. The rest already works. That is the benefit of tokens and
+          cascade layers. You do not need a stack of component overrides.
         </p>
 
-        <h2>Reading on the web is still reading</h2>
+        <h2>Reading on the web</h2>
 
         <p>
-          There is a temptation to treat the web as an app surface and forget that a large part of
-          it is text. Documentation, release notes, essays, tutorials, policies, and post-mortems
-          are not edge cases. They are the reason many people open a browser in the first place.
+          Part of the web is an app. Part of it is text. Docs, release notes, post-mortems,
+          tutorials, and policies are not edge cases. They are the reason many people open a browser
+          during a workday.
         </p>
 
         <p>
-          A framework that can style a form and also make an essay pleasant to read is more useful
-          than one that can only do the first. The second job is harder to fake with a component
-          library, because it depends on rhythm, measure, and restraint.
+          A framework that can style a form and also make an essay readable is more useful than one
+          that only does the first. The second job is harder to fake with a component library. It
+          depends on line length, type size, and leaving things out.
         </p>
 
         <blockquote>
-          <p>The page should feel like it was designed for the sentence, not for the screenshot.</p>
-          <footer>The obvious conclusion</footer>
+          <p>A screenshot only tests the first screen. Reading tests the third paragraph.</p>
+          <footer>A note from the demo</footer>
         </blockquote>
 
-        <h3>Try it yourself</h3>
+        <p>
+          I do not think every site needs a reading mode. A dashboard does not. A marketing page
+          does not. A blog, a docs site, or a changelog probably does. The feature is cheap here. It
+          takes one attribute and a small block of CSS. The hard part is deciding what to hide and
+          what to keep.
+        </p>
+
+        <h3>Try it</h3>
 
         <p>
-          Use the reading button in the header. The page will lose its chrome, narrow its measure,
-          and switch to the warm serif treatment. Use the floating button to come back. Then change
-          the theme: the reading mode keeps its posture in both light and dark.
+          Use the reading button in the header. The page hides its navigation, narrows the column,
+          and switches to a serif font. The floating button brings it back. Change the theme while
+          reading and the layout stays the same. Only the colors change.
         </p>
 
         <p>
-          If you are building a blog, a docs site, or a changelog, consider making reading mode a
-          real feature rather than a settings-menu afterthought. Your readers will not thank you
-          explicitly. They will simply stay longer.
+          This page is demo content. It is long because reading mode is hard to judge on a
+          three-paragraph sample. Scroll for a while, switch themes, and resize the window. That
+          will tell you more than a screenshot.
         </p>
 
         <hr />

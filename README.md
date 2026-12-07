@@ -2,17 +2,17 @@
 
 A modern, class-light CSS framework for semantic HTML.
 
-Mirul CSS is an independent fork of [Pico CSS](https://picocss.com). It keeps
-Pico's best idea — write normal HTML and get a finished-looking page — and
-rebuilds the implementation as hand-written modern CSS instead of Sass.
+Mirul CSS is an independent fork of [Pico CSS](https://picocss.com). The idea
+is the same: write normal HTML, link one stylesheet, and the page looks
+finished. The implementation is different. Pico's Sass build is now plain CSS.
 
-- No preprocessor, no runtime, no build required to use it.
+- No preprocessor, no runtime, and no build step needed to use it.
 - Cascade layers, OKLCH colors, `light-dark()`, `:has()`, `clamp()`, and
   logical properties.
 - Automatic light/dark mode plus explicit overrides.
-- A built-in reading mode with a serif measure, warmer contrast, and quieter
-  chrome.
-- A kitchen-sink example covering the HTML and components it styles.
+- A reading mode that switches to a serif 68ch column and hides navigation marked
+  `data-reading-hide`.
+- A kitchen-sink example with the main elements and components.
 
 > Mirul CSS is not affiliated with Pico CSS. The Pico CSS logo is not used here.
 > The original project is MIT licensed; see [License](#license).
@@ -25,8 +25,8 @@ rebuilds the implementation as hand-written modern CSS instead of Sass.
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="css/mirul.css" />
     <script src="js/mirul.js"></script>
+    <link rel="stylesheet" href="css/mirul.css" />
   </head>
   <body>
     <main class="container">
@@ -37,8 +37,8 @@ rebuilds the implementation as hand-written modern CSS instead of Sass.
 </html>
 ```
 
-The script is optional. Theme and reading mode work purely through attributes;
-the script only adds toggles, persistence, and dialog helpers.
+The script is optional. The CSS handles both modes through attributes. The
+script adds toggle buttons, remembers the choice, and opens dialogs.
 
 ## Use from a CDN
 
@@ -81,8 +81,7 @@ Or with raw.githack:
 - Script: <https://raw.githack.com/amirulabu/mirulcss/main/js/mirul.js>
 
 `@main` always serves the latest commit. For production, pin a commit SHA or a
-release tag instead of `@main`, so a new commit cannot change your styles
-unexpectedly.
+release tag instead. Then a new commit cannot change your styles.
 
 ### Preview the examples online
 
@@ -102,8 +101,8 @@ By default the page follows the operating system:
 }
 ```
 
-Every color token uses `light-dark()`, so there is one palette definition rather
-than two duplicated themes.
+Every color token uses `light-dark()`, so light and dark share one palette
+definition.
 
 ### Light or dark
 
@@ -115,12 +114,11 @@ Force a theme by putting `data-theme` on `<html>`:
 
 Use `data-theme="dark"` for the dark palette.
 
-Remove the attribute to return to automatic mode. The bundled script stores the
-choice under `mirul-theme` and respects `prefers-color-scheme` while in automatic
-mode.
+Remove the attribute to return to automatic mode. The script stores the choice
+under `mirul-theme` and follows `prefers-color-scheme` while in automatic mode.
 
-Apply `data-theme` to `<html>`. Nested theme scopes are not supported: tokens
-are resolved once at the root because they use `light-dark()`.
+Apply `data-theme` to `<html>`. Nested theme scopes do not work. The tokens use
+`light-dark()` and resolve once at the root.
 
 ```html
 <select data-theme-select>
@@ -140,9 +138,9 @@ Add the `data-reading` attribute to `<html>`:
 <html lang="en" data-reading></html>
 ```
 
-Reading mode changes the typography and layout tokens: a serif stack, 1.75
-leading, a `68ch` measure, a warmer paper tint, and a warmer accent. It also
-hides anything marked `data-reading-hide` and flattens card borders and shadows.
+Reading mode changes the typography and layout tokens: a serif stack, a 1.75
+line height, a `68ch` line length, a warmer background, and a warmer accent. It
+hides anything marked `data-reading-hide` and removes card borders and shadows.
 
 ```html
 <header data-reading-hide>...</header>
@@ -152,12 +150,11 @@ hides anything marked `data-reading-hide` and flattens card borders and shadows.
 <button type="button" data-reading-toggle>Reading mode</button>
 ```
 
-The mode and the theme are orthogonal. A dark reading mode works exactly as you
-would expect.
+Theme and reading mode are independent. Dark reading mode works.
 
 ## JavaScript API
 
-The script is a small progressive enhancement, not a framework:
+The script is small and optional. It is not a framework:
 
 ```js
 Mirul.theme.get(); // "auto" | "light" | "dark"
@@ -201,7 +198,7 @@ Markup hooks:
 
 - Semantic typography: headings, `hgroup`, lists, description lists, quotes,
   addresses, inline semantics, code, tables, figures, and media.
-- Forms: every common input type, select, datalist, textarea, file, color,
+- Forms: every common input type, plus select, datalist, textarea, file, color,
   range, checkboxes, radios, switches, fieldsets, validation states, and helper
   text.
 - Components: cards, accordions, dropdowns, navigation, breadcrumbs, button
@@ -212,12 +209,12 @@ Markup hooks:
 - Utilities: `.visually-hidden`, `.text-center`, `.text-muted`, reduced motion,
   higher contrast, forced colors, and print styles.
 
-The full list is in [`examples/kitchen-sink.html`](examples/kitchen-sink.html).
+The kitchen sink is in [`examples/kitchen-sink.html`](examples/kitchen-sink.html).
 
 ## Customization
 
-All design decisions are tokens. Change the accent hue and chroma to re-tint the
-framework:
+Most design decisions are tokens. Change the accent hue and chroma to change
+the accent across the framework:
 
 ```css
 :root {
@@ -263,10 +260,10 @@ npm run dev
 
 Then open <http://localhost:4173/examples/>.
 
-- [`examples/index.html`](examples/index.html) — overview and live mode switcher.
-- [`examples/kitchen-sink.html`](examples/kitchen-sink.html) — every element and
+- [`examples/index.html`](examples/index.html) is the overview and live mode switcher.
+- [`examples/kitchen-sink.html`](examples/kitchen-sink.html) shows every element and
   component.
-- [`examples/reading.html`](examples/reading.html) — a long-form article in
+- [`examples/reading.html`](examples/reading.html) is a long-form article in
   reading mode.
 
 ## Build
@@ -277,12 +274,13 @@ The source is plain CSS. The only build step minifies it:
 npm run build
 ```
 
-This writes `css/mirul.min.css` from `css/mirul.css` with Lightning CSS. No
-preprocessor, no source maps, no transpilation of modern features.
+This writes `css/mirul.min.css` from `css/mirul.css` with Lightning CSS. There
+is no preprocessor, no source map, and no transpilation of modern features.
 
 ## Browser support
 
-Mirul targets current evergreen browsers and uses Baseline 2024/2025 features:
+Mirul targets current evergreen browsers. It uses Baseline 2024 and 2025
+features:
 
 - Cascade layers, `:has()`, OKLCH, `color-mix()`, and `light-dark()`.
 - `::details-content` for accordion animation, with a graceful fallback.
@@ -290,23 +288,21 @@ Mirul targets current evergreen browsers and uses Baseline 2024/2025 features:
 allow-discrete`.
 - `field-sizing: content` and `interpolate-size` as progressive enhancements.
 
-Older browsers are not a target. They get a degraded page rather than an
-IE-era fallback layer.
+Older browsers are not a target. They get a degraded page, not an IE-era
+fallback.
 
 ## Differences from Pico CSS
 
 - Plain modern CSS instead of Sass. The old `/scss` source and precompiled
   output are gone.
 - CSS variables use the `--m-` prefix instead of `--pico-`.
-- Light and dark are defined once with `light-dark()` instead of duplicated
-  theme blocks.
+- Light and dark share one `light-dark()` definition instead of two theme blocks.
 - Accent variants come from `--m-hue` / `--m-chroma` instead of 20 precompiled
   color themes.
 - Checkboxes, radios, and ranges use native controls with `accent-color`.
-- Modals use native `<dialog>` and `::backdrop` instead of full-screen styled
-  dialogs and JS open/close classes.
-- `.grid` is auto-responsive with `auto-fit` instead of switching at a
-  breakpoint.
+- Modals use native `<dialog>` and `::backdrop`, not full-screen styled dialogs
+  and JS open/close classes.
+- `.grid` wraps with `auto-fit`, so it does not switch at a breakpoint.
 - Additions: reading mode, `.card` alias, `.small` / `.large` buttons,
   `.visually-hidden`, theme/reading persistence, and a dependency-free demo
   server.
@@ -333,6 +329,6 @@ scripts/
 
 ## License
 
-MIT. Mirul CSS is a fork of Pico CSS v2.1.1, copyright 2019–2025 Lucas
+MIT. Mirul CSS is a fork of Pico CSS v2.1.1, copyright 2019-2025 Lucas
 Larroche and Pico CSS contributors, also MIT licensed. See
 [`LICENSE.md`](LICENSE.md).

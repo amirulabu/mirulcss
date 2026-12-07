@@ -8,7 +8,7 @@
       name="description"
       content="Mirul CSS kitchen sink: every supported HTML element, form control, and component on one page."
     />
-    <title>Kitchen sink — Mirul CSS</title>
+    <title>Kitchen sink | Mirul CSS</title>
     <script src="../js/mirul.js"></script>
     <link rel="stylesheet" href="../css/mirul.css" />
     <link rel="stylesheet" href="example.css" />
@@ -62,9 +62,9 @@
         <p class="demo-kicker">Kitchen sink</p>
         <h1>Every element, one page.</h1>
         <p class="demo-lead">
-          A reference for the HTML Mirul styles out of the box: typography, forms, tables, cards,
-          navigation, dialogs, media, and the small set of classes you need. Toggle light, dark, or
-          reading mode from the header.
+          A reference page for the HTML Mirul styles: typography, forms, tables, cards, navigation,
+          dialogs, media, and the few classes you need. Use the header to switch light, dark, or
+          reading mode.
         </p>
         <div class="demo-row" style="margin-block-start: 1.5rem">
           <span class="demo-badge">Semantic first</span>
@@ -105,7 +105,7 @@
         <div class="demo-content">
           <!-- Typography -->
           <section id="typography" class="demo-section">
-            <h2>Typography <small>h1–h6, p, hgroup</small></h2>
+            <h2>Typography <small>h1 to h6, p, hgroup</small></h2>
             <div class="demo-panel">
               <div class="demo-type-sample">
                 <h1>Heading one</h1>
@@ -134,16 +134,15 @@
 
               <hgroup>
                 <h2>An hgroup</h2>
-                <p>A subtitle sits beneath the heading in a muted tone.</p>
+                <p>The second line is muted and lighter.</p>
               </hgroup>
 
               <p>
-                Body text uses <code>text-wrap: pretty</code> and a comfortable 1.6 line height.
-                Spacing is fluid: it grows with the viewport but stops before it becomes wasteful.
+                Body text wraps with <code>text-wrap: pretty</code> and a 1.6 line height. Spacing
+                uses <code>clamp()</code>, so it grows with the viewport up to a cap.
               </p>
               <p class="demo-muted">
-                This paragraph is muted. Use it for secondary detail, captions, timestamps, or
-                helper text.
+                Muted text works for secondary detail, captions, timestamps, and helper text.
               </p>
               <p><small>Small text is 0.875em of its parent.</small></p>
             </div>
@@ -168,10 +167,9 @@
                 <var>--m-hue</var>.
               </p>
               <p>
-                A quotation:
-                <q cite="https://example.com">Simplicity is prerequisite for reliability.</q> —
-                <cite>Edsger W. Dijkstra</cite>. The time is
-                <time datetime="2026-12-07T16:30:00Z">16:30 UTC</time>. The answer is
+                As <cite>Edsger W. Dijkstra</cite> put it,
+                <q cite="https://example.com">Simplicity is prerequisite for reliability.</q> The
+                time is <time datetime="2026-12-07T16:30:00Z">16:30 UTC</time>. The answer is
                 <data value="42">forty-two</data>.
               </p>
               <p>
@@ -183,7 +181,7 @@
               <blockquote>
                 <p>
                   The best framework is the one you stop noticing. Semantic HTML should look
-                  intentional before a single class is added.
+                  finished before you add a class.
                 </p>
                 <footer>Someone who likes small CSS files</footer>
               </blockquote>
@@ -198,8 +196,8 @@
 
               <p>
                 <dfn id="dfn-modern-css">Modern CSS</dfn> here means features that ship in current
-                evergreen browsers: layers, OKLCH, <code>light-dark()</code>, <code>:has()</code>,
-                and container-friendly layout.
+                browsers: cascade layers, OKLCH, <code>light-dark()</code>, <code>:has()</code>, and
+                a grid that wraps without media queries.
               </p>
             </div>
           </section>
@@ -267,9 +265,9 @@
             <h2>Links <small>default, secondary, contrast, current</small></h2>
             <div class="demo-panel">
               <p>
-                A <a href="#links">default link</a> uses the accent color with a soft underline. A
-                <a class="secondary" href="#links">secondary link</a> is quieter. A
-                <a class="contrast" href="#links">contrast link</a> uses the strongest text color.
+                A <a href="#links">default link</a> uses the accent color with a muted underline. A
+                <a class="secondary" href="#links">secondary link</a> uses the muted text color. A
+                <a class="contrast" href="#links">contrast link</a> uses the heading color.
               </p>
               <p>
                 Current page: <a href="#links" aria-current="page">aria-current="page"</a>. You can
@@ -343,7 +341,7 @@
 
           <!-- Forms -->
           <section id="forms" class="demo-section">
-            <h2>Forms <small>every input type</small></h2>
+            <h2>Forms <small>the common input types</small></h2>
 
             <form class="demo-panel" data-demo-form>
               <fieldset>
@@ -530,7 +528,7 @@
                 <button type="button" aria-busy="true" aria-disabled="true">Submitting</button>
               </div>
               <p class="demo-muted demo-mini" data-form-status role="status">
-                The form does not navigate; the demo script stops submission.
+                The form does not navigate. The demo script stops the submit event.
               </p>
             </form>
           </section>
@@ -650,7 +648,7 @@
                     <th scope="row">Q3</th>
                     <td>$49,200</td>
                     <td>−4%</td>
-                    <td>Quiet quarter, on purpose</td>
+                    <td>Slow quarter, on purpose</td>
                   </tr>
                 </tbody>
                 <tfoot>
@@ -690,7 +688,7 @@
                     <td>Accent</td>
                     <td>oklch(52% .16 250)</td>
                     <td>oklch(74% .13 250)</td>
-                    <td>Change <code>--m-hue</code> to re-tint</td>
+                    <td>Change <code>--m-hue</code> to shift the accent</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>--m-bg</code></th>
@@ -723,8 +721,7 @@
                 />
                 <h3 style="margin-block-start: 1rem">Image card</h3>
                 <p class="demo-muted">
-                  A media block, a heading, body copy, and a footer. The footer actions line up with
-                  the card padding.
+                  An image, a heading, body copy, and a footer. The footer sits on the card padding.
                 </p>
                 <footer>
                   <a role="button" class="outline" href="#cards">Read more</a>
@@ -736,8 +733,8 @@
                   <h3>Header card</h3>
                 </header>
                 <p class="demo-muted">
-                  Card headers and footers get a subtle surface and a divider. They are direct
-                  children of the card.
+                  Card headers and footers get a tinted background and a divider. They must be
+                  direct children of the card.
                 </p>
                 <p>
                   <span class="demo-badge">New</span>
@@ -781,7 +778,7 @@
             <h2>Accordion <small>details and summary</small></h2>
             <div class="demo-panel">
               <details open>
-                <summary>What does “class-light” mean?</summary>
+                <summary>What does "class-light" mean?</summary>
                 <p class="demo-muted">
                   Most styles come from element selectors. Classes are reserved for layout and a
                   handful of components, so normal HTML looks finished by default.
@@ -857,8 +854,8 @@
                 </details>
               </div>
               <p class="demo-muted demo-mini" style="margin-block-start: 1rem">
-                The menu closes when you click outside because an open
-                <code>details</code> renders a full-screen, invisible backdrop.
+                Click outside or press <kbd>Escape</kbd> to close the menu. Following a link also
+                closes it.
               </p>
             </div>
           </section>
@@ -932,8 +929,8 @@
             <h2>Dialog <small>native modal and light dismiss</small></h2>
             <div class="demo-panel">
               <p class="demo-muted">
-                Uses the native <code>&lt;dialog&gt;</code> element. The framework styles the
-                backdrop, enter animation, and card layout.
+                This uses the native <code>&lt;dialog&gt;</code> element. The framework styles the
+                backdrop, the enter animation, and the card layout.
               </p>
               <div class="demo-row">
                 <button type="button" data-dialog-open="#demo-dialog">Open dialog</button>
@@ -1006,8 +1003,8 @@
                 <a href="#status" aria-busy="true">Loading link</a>
               </div>
               <p class="demo-muted demo-mini" style="margin-block-start: 1rem">
-                <code>aria-busy="true"</code> renders a theme-aware spinner with a currentColor
-                border, so it works in both themes and inside buttons.
+                <code>aria-busy="true"</code> adds a spinner that uses <code>currentColor</code>, so
+                it works in both themes and inside buttons.
               </p>
             </div>
           </section>
@@ -1078,7 +1075,7 @@
                 <p>Your browser does not support the video element.</p>
               </video>
               <p class="demo-muted demo-mini">
-                A public CC0 sample is used here; the poster keeps the layout intact offline.
+                The video is a public CC0 sample. The poster keeps the layout intact offline.
               </p>
             </div>
 
@@ -1168,7 +1165,7 @@
   &lt;/footer&gt;
 &lt;/article&gt;</code></pre>
               <p class="demo-muted demo-mini">
-                <code>pre</code> scrolls horizontally and uses a themed code surface; inline
+                <code>pre</code> scrolls horizontally and uses a themed surface. Inline
                 <code>code</code>, <code>kbd</code>, and <code>samp</code> get a small chip.
               </p>
             </div>
@@ -1234,8 +1231,8 @@
                 This text is available to screen readers but visually hidden.
               </p>
               <p class="demo-muted demo-mini">
-                Also included: reduced-motion handling, higher-contrast borders, forced-colors
-                fallbacks, print styles, and a skip link in the demo chrome.
+                The demo also uses reduced motion, higher-contrast borders, forced-colors fallbacks,
+                print styles, and a skip link at the top of the page.
               </p>
               <p dir="rtl" lang="ar">
                 هذا النص يوضح دعم الاتجاه من اليمين إلى اليسار باستخدام الخصائص المنطقية.
