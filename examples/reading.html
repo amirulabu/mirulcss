@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Mirul CSS reading mode demo: a long-form article with a serif measure, warmer contrast, and a quiet layout."
+    />
+    <title>Reading mode — Mirul CSS</title>
+    <script src="../js/mirul.js"></script>
+    <link rel="stylesheet" href="../css/mirul.css" />
+    <link rel="stylesheet" href="example.css" />
+  </head>
+  <body>
+    <a class="demo-skip" href="#main">Skip to content</a>
+    <div class="demo-progress" data-reading-progress aria-hidden="true"></div>
+
+    <header class="demo-bar" data-reading-hide>
+      <div class="demo-bar__inner">
+        <a class="demo-brand" href="index.html">
+          <span class="demo-brand__mark" aria-hidden="true">M</span>
+          <span>
+            Mirul CSS
+            <span class="demo-brand__meta">Modern CSS, semantic HTML</span>
+          </span>
+        </a>
+
+        <nav class="demo-actions" aria-label="Demo">
+          <a class="demo-link" href="index.html">Home</a>
+          <a class="demo-link" href="kitchen-sink.html">Kitchen sink</a>
+          <a class="demo-link" href="reading.html" aria-current="page">Reading</a>
+
+          <label class="visually-hidden" for="theme-select">Color theme</label>
+          <select class="demo-select" id="theme-select" data-theme-select>
+            <option value="auto">Auto</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+
+          <button class="demo-icon-button" type="button" data-reading-toggle aria-pressed="false">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            Reading
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="demo-reader">
+      <article class="demo-article">
+        <header class="demo-article__header">
+          <p class="demo-kicker">Essay · 8 min read</p>
+          <h1>Reading is a design decision</h1>
+          <p class="demo-article__meta">
+            <span>
+              <img class="demo-avatar" src="assets/avatar.svg" alt="" width="40" height="40" />
+              Mirul Contributor
+            </span>
+            <span>
+              <time datetime="2026-12-07">7 December 2026</time>
+            </span>
+            <span>Long-form demo</span>
+          </p>
+        </header>
+
+        <p class="demo-article__lede">
+          A framework is not finished when it styles a button. It is finished when a person can sit
+          down, read a long page, and forget that a framework was involved.
+        </p>
+
+        <p>
+          Most CSS frameworks optimise for the first five minutes: a landing page, a form, a
+          dashboard card. That is a reasonable place to start. But the web is also full of essays,
+          documentation, changelogs, policies, and explanations that people read for twenty minutes
+          at a time. Those pages need a different posture.
+        </p>
+
+        <p>
+          Mirul CSS treats reading as a first-class mode, not a theme. A theme changes color. A
+          reading mode changes the relationship between the reader and the page: the measure, the
+          typeface, the leading, the amount of chrome, and the softness of the contrast.
+        </p>
+
+        <h2>Why reading mode is not just a dark mode</h2>
+
+        <p>
+          Dark mode answers “what color is the light?” Reading mode answers “how much of this page
+          deserves attention?” They are orthogonal. You can read in light mode, dark mode, or
+          reading mode. You can also read in a dark reading mode, which is the combination most
+          people actually want at 11pm.
+        </p>
+
+        <p>
+          That orthogonality is why the implementation uses an attribute rather than a second theme
+          namespace. The theme controls
+          <code>color-scheme</code>. Reading mode controls typography, layout, and a small set of
+          surface tokens:
+        </p>
+
+        <pre tabindex="0"><code>&lt;html lang="en" data-theme="dark" data-reading&gt;
+  ...
+&lt;/html&gt;</code></pre>
+
+        <p>
+          The theme script toggles the attributes and stores the choice. The CSS does the rest. If
+          JavaScript never loads, the page is still readable. It simply follows the operating system
+          and stays in the normal layout.
+        </p>
+
+        <blockquote class="demo-pullquote">
+          <p>
+            A good reading mode removes decisions. It does not add a toolbar with twelve typography
+            settings. It picks a measure, a face, and a rhythm, and then gets out of the way.
+          </p>
+        </blockquote>
+
+        <h2>The measure is the main character</h2>
+
+        <p>
+          The single biggest improvement to long-form text is a narrower measure. Around 65–75
+          characters per line is the usual sweet spot. Too wide, and the eye loses its place on the
+          return sweep. Too narrow, and the text feels like a poem that has been put in a vice.
+        </p>
+
+        <p>
+          Mirul uses <code>68ch</code> in reading mode. The unit matters: it scales with the
+          typeface and the body size, so the measure survives a change of font or a user’s zoom
+          level. A fixed pixel width would not.
+        </p>
+
+        <figure>
+          <img
+            src="assets/diagram.svg"
+            alt="Diagram showing semantic HTML, modern CSS, and three presentation modes"
+          />
+          <figcaption>
+            The layout is a consequence of the content. Semantic HTML gives the styles something
+            honest to work with.
+          </figcaption>
+        </figure>
+
+        <h3>Type, leading, and temperature</h3>
+
+        <p>
+          Reading mode switches the sans-serif stack for a serif stack, raises the line height to
+          1.75, and warms the background a few degrees toward paper. None of these choices are
+          mandatory for readability, but together they signal that the page is a place to stay
+          rather than a screen to scan.
+        </p>
+
+        <p>
+          The accent also warms. In the normal theme the accent is a cool indigo. In reading mode it
+          shifts toward a clay tone. The shift is small enough to keep the brand recognisable and
+          large enough to make the page feel quieter.
+        </p>
+
+        <h2>What gets hidden, and what does not</h2>
+
+        <p>
+          Reading mode hides chrome that competes with the text: the top bar, the footer, sidebars,
+          and anything marked <code>data-reading-hide</code>. It keeps the article, its metadata,
+          and a single floating exit button. The exit button is deliberately outside the hidden
+          chrome; a mode you cannot leave is a trap, not a feature.
+        </p>
+
+        <ul>
+          <li>Hide navigation and page chrome that repeat on every screen.</li>
+          <li>Keep the author, date, and reading time: they are part of the text.</li>
+          <li>Keep a visible way out.</li>
+          <li>Do not hide the document title or the main heading.</li>
+          <li>Do not remove focus styles to make the page look calmer.</li>
+        </ul>
+
+        <h2>A small CSS surface</h2>
+
+        <p>
+          The reading layer is intentionally thin. It changes tokens, flattens card borders and
+          shadows, constrains the measure, and hides opt-in chrome. Everything else is inherited
+          from the base layer.
+        </p>
+
+        <pre tabindex="0"><code>:root[data-reading] {
+  --m-font-family: var(--m-font-serif);
+  --m-line-height: 1.75;
+  --m-reading-width: 68ch;
+  --m-bg: light-dark(oklch(97.5% .012 85), oklch(14% .012 70));
+}
+
+:root[data-reading] :where(main, .container) {
+  max-inline-size: calc(var(--m-reading-width) + 2 * var(--m-gutter));
+  margin-inline: auto;
+}</code></pre>
+
+        <p>
+          Notice that the reading layer does not rewrite every component. Cards become flat; the
+          rest already works. This is the advantage of building on tokens and cascade layers instead
+          of a pile of component overrides.
+        </p>
+
+        <h2>Reading on the web is still reading</h2>
+
+        <p>
+          There is a temptation to treat the web as an app surface and forget that a large part of
+          it is text. Documentation, release notes, essays, tutorials, policies, and post-mortems
+          are not edge cases. They are the reason many people open a browser in the first place.
+        </p>
+
+        <p>
+          A framework that can style a form and also make an essay pleasant to read is more useful
+          than one that can only do the first. The second job is harder to fake with a component
+          library, because it depends on rhythm, measure, and restraint.
+        </p>
+
+        <blockquote>
+          <p>The page should feel like it was designed for the sentence, not for the screenshot.</p>
+          <footer>The obvious conclusion</footer>
+        </blockquote>
+
+        <h3>Try it yourself</h3>
+
+        <p>
+          Use the reading button in the header. The page will lose its chrome, narrow its measure,
+          and switch to the warm serif treatment. Use the floating button to come back. Then change
+          the theme: the reading mode keeps its posture in both light and dark.
+        </p>
+
+        <p>
+          If you are building a blog, a docs site, or a changelog, consider making reading mode a
+          real feature rather than a settings-menu afterthought. Your readers will not thank you
+          explicitly. They will simply stay longer.
+        </p>
+
+        <hr />
+
+        <p class="demo-muted demo-mini">
+          This essay is demo content for Mirul CSS. It exists to exercise long-form typography, not
+          to make a literary claim.
+        </p>
+      </article>
+    </main>
+
+    <footer class="demo-footer" data-reading-hide>
+      <div class="demo-footer__inner">
+        <p>
+          &copy; <span data-year>2026</span> Mirul CSS. An independent fork of
+          <a href="https://picocss.com">Pico CSS</a>, MIT licensed.
+        </p>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="kitchen-sink.html">Kitchen sink</a></li>
+            <li><a href="../LICENSE.md">License</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <button class="demo-reader-fab" type="button" data-reading-toggle aria-pressed="false">
+      <svg
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span class="demo-when-off">Reading mode</span>
+      <span class="demo-when-on">Exit reading</span>
+    </button>
+
+    <script src="example.js"></script>
+  </body>
+</html>

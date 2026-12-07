@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mirul CSS embedded example</title>
+    <script>
+      (() => {
+        try {
+          const parent = window.parent.document.documentElement;
+          const sync = () => {
+            const theme = parent.dataset.theme;
+            if (theme === "light" || theme === "dark") {
+              document.documentElement.dataset.theme = theme;
+            } else {
+              delete document.documentElement.dataset.theme;
+            }
+            document.documentElement.toggleAttribute(
+              "data-reading",
+              parent.hasAttribute("data-reading"),
+            );
+          };
+          sync();
+          new MutationObserver(sync).observe(parent, {
+            attributes: true,
+            attributeFilter: ["data-theme", "data-reading"],
+          });
+        } catch {
+          /* opened outside the demo, or cross-origin */
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../css/mirul.css" />
+    <style>
+      body {
+        padding: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <article>
+      <header>
+        <h3>Inside an iframe</h3>
+      </header>
+      <p class="text-muted">
+        This document links the same stylesheet and mirrors the parent demo's theme and reading
+        mode. Semantic HTML stays styled in embedded contexts too.
+      </p>
+      <form>
+        <label for="embed-email">Email</label>
+        <input id="embed-email" type="email" placeholder="you@example.com" />
+        <button type="button" class="small">Subscribe</button>
+      </form>
+    </article>
+  </body>
+</html>

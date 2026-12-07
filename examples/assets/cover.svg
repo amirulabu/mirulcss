@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Abstract gradient artwork">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1b3a"/>
+      <stop offset="0.55" stop-color="#3b2f7a"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.2" r="0.7">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.15" cy="0.9" r="0.6">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  <g fill="none" stroke="url(#line)" stroke-width="1">
+    <path d="M0 120h1200M0 240h1200M0 360h1200M0 480h1200M0 600h1200"/>
+    <path d="M150 0v675M300 0v675M450 0v675M600 0v675M750 0v675M900 0v675M1050 0v675"/>
+  </g>
+  <circle cx="880" cy="180" r="170" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="880" cy="180" r="110" fill="#ffffff" fill-opacity="0.08"/>
+  <circle cx="300" cy="500" r="130" fill="#0f172a" fill-opacity="0.25"/>
+  <circle cx="300" cy="500" r="72" fill="#22d3ee" fill-opacity="0.2"/>
+  <path d="M0 675C220 540 380 600 560 470s380-80 640 30v175H0z" fill="#0b1020" fill-opacity="0.35"/>
+  <g fill="#ffffff" fill-opacity="0.7">
+    <circle cx="1010" cy="92" r="4"/>
+    <circle cx="1040" cy="126" r="2.5"/>
+    <circle cx="960" cy="120" r="3"/>
+    <circle cx="200" cy="140" r="2.5"/>
+    <circle cx="240" cy="100" r="4"/>
+  </g>
+</svg>

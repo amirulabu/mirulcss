@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Layered architecture diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0e7490"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g filter="url(#s)">
+    <rect x="110" y="120" width="300" height="435" rx="28" fill="#ffffff"/>
+    <rect x="450" y="90" width="300" height="495" rx="28" fill="#ffffff"/>
+    <rect x="790" y="120" width="300" height="435" rx="28" fill="#ffffff"/>
+  </g>
+  <rect x="110" y="120" width="300" height="10" rx="5" fill="url(#a)"/>
+  <rect x="450" y="90" width="300" height="10" rx="5" fill="url(#b)"/>
+  <rect x="790" y="120" width="300" height="10" rx="5" fill="url(#a)"/>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" fill="#0f172a">
+    <text x="145" y="190" font-size="26" font-weight="700">Semantic HTML</text>
+    <text x="485" y="160" font-size="26" font-weight="700">Modern CSS</text>
+    <text x="825" y="190" font-size="26" font-weight="700">Three modes</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" fill="#475569">
+    <text x="145" y="240">&lt;article&gt;</text>
+    <text x="145" y="270">&lt;form&gt;</text>
+    <text x="145" y="300">&lt;table&gt;</text>
+    <text x="145" y="330">&lt;dialog&gt;</text>
+    <text x="145" y="360">&lt;details&gt;</text>
+    <text x="145" y="390">&lt;nav&gt;</text>
+    <text x="145" y="420">&lt;figure&gt;</text>
+    <text x="485" y="210">@layer</text>
+    <text x="485" y="240">light-dark()</text>
+    <text x="485" y="270">oklch()</text>
+    <text x="485" y="300">color-mix()</text>
+    <text x="485" y="330">:has()</text>
+    <text x="485" y="360">clamp()</text>
+    <text x="485" y="390">nesting</text>
+    <text x="825" y="240">data-theme</text>
+    <text x="825" y="270">data-reading</text>
+    <text x="825" y="300">color-scheme</text>
+  </g>
+  <g fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round">
+    <path d="M410 330h30M730 330h30"/>
+    <path d="M425 320l12 10-12 10M745 320l12 10-12 10"/>
+  </g>
+</svg>

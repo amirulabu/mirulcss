@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Mirul CSS — a modern, class-light CSS framework for semantic HTML. Forked from Pico CSS, rebuilt on modern CSS."
+    />
+    <title>Mirul CSS — semantic HTML, modern CSS</title>
+    <script src="../js/mirul.js"></script>
+    <link rel="stylesheet" href="../css/mirul.css" />
+    <link rel="stylesheet" href="example.css" />
+  </head>
+  <body>
+    <a class="demo-skip" href="#main">Skip to content</a>
+
+    <header class="demo-bar" data-reading-hide>
+      <div class="demo-bar__inner">
+        <a class="demo-brand" href="index.html">
+          <span class="demo-brand__mark" aria-hidden="true">M</span>
+          <span>
+            Mirul CSS
+            <span class="demo-brand__meta">Modern CSS, semantic HTML</span>
+          </span>
+        </a>
+
+        <nav class="demo-actions" aria-label="Demo">
+          <a class="demo-link" href="index.html" aria-current="page">Home</a>
+          <a class="demo-link" href="kitchen-sink.html">Kitchen sink</a>
+          <a class="demo-link" href="reading.html">Reading</a>
+
+          <label class="visually-hidden" for="theme-select">Color theme</label>
+          <select class="demo-select" id="theme-select" data-theme-select>
+            <option value="auto">Auto</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+
+          <button class="demo-icon-button" type="button" data-reading-toggle aria-pressed="false">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            Reading
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="demo-main">
+      <section class="demo-hero">
+        <p class="demo-kicker">A Pico CSS fork, rebuilt on modern CSS</p>
+        <h1>Semantic HTML. Modern CSS. Three ways to read.</h1>
+        <p class="demo-lead">
+          Mirul CSS keeps Pico's class-light, semantic-HTML spirit and replaces the Sass build with
+          hand-written CSS: cascade layers, OKLCH, logical properties,
+          <code>:has()</code>, and <code>light-dark()</code>. Light, dark, and a quiet reading mode
+          are built in.
+        </p>
+        <div class="demo-actions-row">
+          <a role="button" href="kitchen-sink.html"> Open the kitchen sink </a>
+          <a class="secondary" role="button" href="reading.html"> Read the article demo </a>
+        </div>
+        <div class="demo-row" style="margin-block-start: 1.5rem">
+          <span class="demo-badge">No Sass</span>
+          <span class="demo-badge">Cascade layers</span>
+          <span class="demo-badge">OKLCH</span>
+          <span class="demo-badge">light-dark()</span>
+          <span class="demo-badge demo-badge--neutral">0 dependencies</span>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="inside">
+        <h2 id="inside">What is inside</h2>
+        <div class="grid" style="--m-grid-min: 20rem">
+          <article class="card">
+            <header><h3>Modern core</h3></header>
+            <p class="demo-muted">
+              One plain CSS file. Logical properties,
+              <code>clamp()</code> type, <code>color-mix()</code>, and <code>:where()</code> for low
+              specificity. No preprocessor, no runtime.
+            </p>
+          </article>
+
+          <article class="card">
+            <header><h3>Light and dark</h3></header>
+            <p class="demo-muted">
+              Every color is defined once with <code>light-dark()</code>. Follows the OS by default;
+              <code>data-theme="light|dark"</code> overrides it. The bundled script remembers the
+              choice.
+            </p>
+          </article>
+
+          <article class="card">
+            <header><h3>Reading mode</h3></header>
+            <p class="demo-muted">
+              Add <code>data-reading</code> to <code>&lt;html&gt;</code>. The page switches to a
+              serif, 68ch column with warmer contrast and calmer chrome. Toggle it with one button
+              or the JS API.
+            </p>
+          </article>
+
+          <article class="card">
+            <header><h3>Everyday components</h3></header>
+            <p class="demo-muted">
+              Cards, accordions, dropdowns, nav, breadcrumbs, groups, modals, progress, tooltips,
+              loading states, tables, and the full range of form controls.
+            </p>
+          </article>
+
+          <article class="card">
+            <header><h3>Still Pico-shaped</h3></header>
+            <p class="demo-muted">
+              Same class-light markup style: <code>article</code> cards,
+              <code>details.dropdown</code>, <code>role="group"</code>, <code>data-tooltip</code>,
+              and native <code>dialog</code>.
+            </p>
+          </article>
+
+          <article class="card">
+            <header><h3>Accessible defaults</h3></header>
+            <p class="demo-muted">
+              Visible focus rings, native form controls with
+              <code>accent-color</code>, reduced-motion support, higher-contrast mode, forced-colors
+              fallbacks, and print styles.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="modes">
+        <h2 id="modes">Try the three modes</h2>
+        <p class="demo-muted">
+          Use the theme menu in the header, or trigger reading mode here. Reading mode is pure CSS;
+          JavaScript only flips the attribute and remembers it.
+        </p>
+
+        <div class="demo-cols">
+          <article class="card">
+            <header><h3>Light</h3></header>
+            <p class="demo-muted">
+              Set <code>data-theme="light"</code> to force the light palette, independent of the
+              operating system.
+            </p>
+            <button type="button" class="outline" data-theme-set="light">Use light</button>
+          </article>
+
+          <article class="card">
+            <header><h3>Dark</h3></header>
+            <p class="demo-muted">
+              Set <code>data-theme="dark"</code>. Native controls and scrollbars follow because
+              <code>color-scheme</code> changes too.
+            </p>
+            <button type="button" class="outline" data-theme-set="dark">Use dark</button>
+          </article>
+
+          <article class="card">
+            <header><h3>Reading</h3></header>
+            <p class="demo-muted">
+              Toggle <code>data-reading</code>. Serif type, looser leading, a narrower measure, and
+              a warm paper tint.
+            </p>
+            <button type="button" class="outline" data-reading-toggle>Toggle reading</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="palette">
+        <h2 id="palette">Palette</h2>
+        <p class="demo-muted">
+          The palette is OKLCH. Change <code>--m-hue</code> and <code>--m-chroma</code> to re-tint
+          the whole framework.
+        </p>
+        <div class="demo-swatches">
+          <div class="demo-swatch">
+            <div class="demo-swatch__color" style="background: var(--m-primary)"></div>
+            <div class="demo-swatch__label">primary</div>
+          </div>
+          <div class="demo-swatch">
+            <div class="demo-swatch__color" style="background: var(--m-secondary-bg)"></div>
+            <div class="demo-swatch__label">secondary</div>
+          </div>
+          <div class="demo-swatch">
+            <div class="demo-swatch__color" style="background: var(--m-contrast-bg)"></div>
+            <div class="demo-swatch__label">contrast</div>
+          </div>
+          <div class="demo-swatch">
+            <div class="demo-swatch__color" style="background: var(--m-bg-subtle)"></div>
+            <div class="demo-swatch__label">surface</div>
+          </div>
+          <div class="demo-swatch">
+            <div class="demo-swatch__color" style="background: var(--m-success)"></div>
+            <div class="demo-swatch__label">success</div>
+          </div>
+          <div class="demo-swatch">
+            <div class="demo-swatch__color" style="background: var(--m-danger)"></div>
+            <div class="demo-swatch__label">danger</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="start">
+        <h2 id="start">Quick start</h2>
+        <pre tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;
+    &lt;link rel="stylesheet" href="css/mirul.css" /&gt;
+    &lt;script src="js/mirul.js"&gt;&lt;/script&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main class="container"&gt;
+      &lt;h1&gt;Hello, semantic HTML.&lt;/h1&gt;
+      &lt;p&gt;Mirul styles it.&lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <p class="demo-code-note">
+          The script is optional. Theme and reading mode work purely with the attributes; JavaScript
+          only adds remembering, toggles, and dialog helpers.
+        </p>
+      </section>
+    </main>
+
+    <footer class="demo-footer" data-reading-hide>
+      <div class="demo-footer__inner">
+        <p>
+          &copy; <span data-year>2026</span> Mirul CSS. An independent fork of
+          <a href="https://picocss.com">Pico CSS</a>, MIT licensed.
+        </p>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="kitchen-sink.html">Kitchen sink</a></li>
+            <li><a href="reading.html">Reading demo</a></li>
+            <li><a href="../LICENSE.md">License</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <button class="demo-reader-fab" type="button" data-reading-toggle aria-pressed="false">
+      <svg
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span class="demo-when-off">Reading mode</span>
+      <span class="demo-when-on">Exit reading</span>
+    </button>
+
+    <script src="example.js"></script>
+  </body>
+</html>

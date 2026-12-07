@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Mirul CSS kitchen sink: every supported HTML element, form control, and component on one page."
+    />
+    <title>Kitchen sink — Mirul CSS</title>
+    <script src="../js/mirul.js"></script>
+    <link rel="stylesheet" href="../css/mirul.css" />
+    <link rel="stylesheet" href="example.css" />
+  </head>
+  <body>
+    <a class="demo-skip" href="#main">Skip to content</a>
+
+    <header class="demo-bar" data-reading-hide>
+      <div class="demo-bar__inner">
+        <a class="demo-brand" href="index.html">
+          <span class="demo-brand__mark" aria-hidden="true">M</span>
+          <span>
+            Mirul CSS
+            <span class="demo-brand__meta">Modern CSS, semantic HTML</span>
+          </span>
+        </a>
+
+        <nav class="demo-actions" aria-label="Demo">
+          <a class="demo-link" href="index.html">Home</a>
+          <a class="demo-link" href="kitchen-sink.html" aria-current="page">Kitchen sink</a>
+          <a class="demo-link" href="reading.html">Reading</a>
+
+          <label class="visually-hidden" for="theme-select">Color theme</label>
+          <select class="demo-select" id="theme-select" data-theme-select>
+            <option value="auto">Auto</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+
+          <button class="demo-icon-button" type="button" data-reading-toggle aria-pressed="false">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            Reading
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="demo-main">
+      <section class="demo-hero">
+        <p class="demo-kicker">Kitchen sink</p>
+        <h1>Every element, one page.</h1>
+        <p class="demo-lead">
+          A reference for the HTML Mirul styles out of the box: typography, forms, tables, cards,
+          navigation, dialogs, media, and the small set of classes you need. Toggle light, dark, or
+          reading mode from the header.
+        </p>
+        <div class="demo-row" style="margin-block-start: 1.5rem">
+          <span class="demo-badge">Semantic first</span>
+          <span class="demo-badge">Class-light</span>
+          <span class="demo-badge demo-badge--neutral">No build step</span>
+        </div>
+      </section>
+
+      <div class="demo-layout">
+        <aside class="demo-toc" data-reading-hide aria-label="On this page">
+          <p>On this page</p>
+          <nav aria-label="Page sections">
+            <ul data-toc>
+              <li><a href="#typography">Typography</a></li>
+              <li><a href="#inline">Inline text</a></li>
+              <li><a href="#lists">Lists</a></li>
+              <li><a href="#links">Links</a></li>
+              <li><a href="#buttons">Buttons</a></li>
+              <li><a href="#forms">Forms</a></li>
+              <li><a href="#choices">Choices</a></li>
+              <li><a href="#validation">Validation</a></li>
+              <li><a href="#tables">Tables</a></li>
+              <li><a href="#cards">Cards</a></li>
+              <li><a href="#accordion">Accordion</a></li>
+              <li><a href="#dropdown">Dropdown</a></li>
+              <li><a href="#navigation">Navigation</a></li>
+              <li><a href="#dialog">Dialog</a></li>
+              <li><a href="#status">Status</a></li>
+              <li><a href="#tooltips">Tooltips</a></li>
+              <li><a href="#media">Media</a></li>
+              <li><a href="#code">Code</a></li>
+              <li><a href="#layout">Layout</a></li>
+              <li><a href="#utilities">Utilities</a></li>
+            </ul>
+          </nav>
+        </aside>
+
+        <div class="demo-content">
+          <!-- Typography -->
+          <section id="typography" class="demo-section">
+            <h2>Typography <small>h1–h6, p, hgroup</small></h2>
+            <div class="demo-panel">
+              <div class="demo-type-sample">
+                <h1>Heading one</h1>
+                <span>h1 · clamp(2rem → 3.25rem)</span>
+              </div>
+              <div class="demo-type-sample">
+                <h2>Heading two</h2>
+                <span>h2 · clamp(1.65rem → 2.5rem)</span>
+              </div>
+              <div class="demo-type-sample">
+                <h3>Heading three</h3>
+                <span>h3 · clamp(1.4rem → 2rem)</span>
+              </div>
+              <div class="demo-type-sample">
+                <h4>Heading four</h4>
+                <span>h4 · 1.3125rem</span>
+              </div>
+              <div class="demo-type-sample">
+                <h5>Heading five</h5>
+                <span>h5 · 1.125rem</span>
+              </div>
+              <div class="demo-type-sample">
+                <h6>Heading six</h6>
+                <span>h6 · 1rem</span>
+              </div>
+
+              <hgroup>
+                <h2>An hgroup</h2>
+                <p>A subtitle sits beneath the heading in a muted tone.</p>
+              </hgroup>
+
+              <p>
+                Body text uses <code>text-wrap: pretty</code> and a comfortable 1.6 line height.
+                Spacing is fluid: it grows with the viewport but stops before it becomes wasteful.
+              </p>
+              <p class="demo-muted">
+                This paragraph is muted. Use it for secondary detail, captions, timestamps, or
+                helper text.
+              </p>
+              <p><small>Small text is 0.875em of its parent.</small></p>
+            </div>
+          </section>
+
+          <!-- Inline text -->
+          <section id="inline" class="demo-section">
+            <h2>Inline text <small>emphasis, edits, quotes, addresses</small></h2>
+            <div class="demo-panel">
+              <p>
+                You can use <strong>strong importance</strong>, <b>bold without importance</b>,
+                <em>stress emphasis</em>, <i>idiomatic text</i>, <u>an unarticulated annotation</u>,
+                <s>struck-out text</s>, <del>deleted text</del>, <ins>inserted text</ins>, and
+                <mark>highlighted text</mark>. Chemical formulas like H<sub>2</sub>O and exponents
+                like E = mc<sup>2</sup> work too.
+              </p>
+              <p>
+                Abbreviations such as
+                <abbr title="Cascading Style Sheets">CSS</abbr> get a dotted underline. Inline code
+                looks like <code>--m-primary</code>, keys look like <kbd>Ctrl</kbd> + <kbd>K</kbd>,
+                and sample output looks like <samp>Build complete</samp>. Variables use
+                <var>--m-hue</var>.
+              </p>
+              <p>
+                A quotation:
+                <q cite="https://example.com">Simplicity is prerequisite for reliability.</q> —
+                <cite>Edsger W. Dijkstra</cite>. The time is
+                <time datetime="2026-12-07T16:30:00Z">16:30 UTC</time>. The answer is
+                <data value="42">forty-two</data>.
+              </p>
+              <p>
+                Ruby: <ruby>漢<rt>kan</rt></ruby> <ruby>字<rt>ji</rt></ruby
+                >. Bidirectional isolation: <bdi>مرحبا</bdi>. Right-to-left override:
+                <bdo dir="rtl">Mirul CSS</bdo>.
+              </p>
+
+              <blockquote>
+                <p>
+                  The best framework is the one you stop noticing. Semantic HTML should look
+                  intentional before a single class is added.
+                </p>
+                <footer>Someone who likes small CSS files</footer>
+              </blockquote>
+
+              <address>
+                Mirul CSS<br />
+                123 Semantic Street<br />
+                <a href="mailto:hello@example.com">hello@example.com</a>
+              </address>
+
+              <hr />
+
+              <p>
+                <dfn id="dfn-modern-css">Modern CSS</dfn> here means features that ship in current
+                evergreen browsers: layers, OKLCH, <code>light-dark()</code>, <code>:has()</code>,
+                and container-friendly layout.
+              </p>
+            </div>
+          </section>
+
+          <!-- Lists -->
+          <section id="lists" class="demo-section">
+            <h2>Lists <small>ul, ol, dl, menu</small></h2>
+            <div class="demo-cols">
+              <div class="demo-panel">
+                <h3>Unordered</h3>
+                <ul>
+                  <li>Semantic HTML first</li>
+                  <li>
+                    Nested lists
+                    <ul>
+                      <li>Keep indentation modest</li>
+                      <li>Use real list elements</li>
+                    </ul>
+                  </li>
+                  <li>No utility-class soup</li>
+                </ul>
+              </div>
+
+              <div class="demo-panel">
+                <h3>Ordered</h3>
+                <ol>
+                  <li>Write HTML</li>
+                  <li>Link the stylesheet</li>
+                  <li>
+                    Add a theme
+                    <ol>
+                      <li>Automatic</li>
+                      <li>Light</li>
+                      <li>Dark</li>
+                    </ol>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="demo-panel">
+              <h3>Description list</h3>
+              <dl>
+                <dt>Class-light</dt>
+                <dd>Most styling comes from element selectors.</dd>
+                <dt>Reading mode</dt>
+                <dd>A serif, narrow, warmer presentation for long-form text.</dd>
+                <dt>No dependencies</dt>
+                <dd>The CSS is the product; the script is optional.</dd>
+              </dl>
+            </div>
+
+            <div class="demo-panel">
+              <h3>Menu</h3>
+              <menu>
+                <li><a href="#buttons">Buttons</a></li>
+                <li><a href="#forms">Forms</a></li>
+                <li><a href="#dialog">Dialog</a></li>
+              </menu>
+            </div>
+          </section>
+
+          <!-- Links -->
+          <section id="links" class="demo-section">
+            <h2>Links <small>default, secondary, contrast, current</small></h2>
+            <div class="demo-panel">
+              <p>
+                A <a href="#links">default link</a> uses the accent color with a soft underline. A
+                <a class="secondary" href="#links">secondary link</a> is quieter. A
+                <a class="contrast" href="#links">contrast link</a> uses the strongest text color.
+              </p>
+              <p>
+                Current page: <a href="#links" aria-current="page">aria-current="page"</a>. You can
+                also style a link as a button: <a role="button" href="#buttons">Link button</a>.
+              </p>
+            </div>
+          </section>
+
+          <!-- Buttons -->
+          <section id="buttons" class="demo-section">
+            <h2>Buttons <small>variants, sizes, states, groups</small></h2>
+
+            <div class="demo-panel">
+              <h3>Variants</h3>
+              <div class="demo-row">
+                <button type="button">Default</button>
+                <button type="submit">Submit</button>
+                <button type="reset">Reset</button>
+                <a role="button" href="#buttons">Link button</a>
+                <button type="button" class="secondary">Secondary</button>
+                <button type="button" class="contrast">Contrast</button>
+                <button type="button" class="outline">Outline</button>
+                <button type="button" class="outline secondary">Outline secondary</button>
+                <button type="button" class="outline contrast">Outline contrast</button>
+              </div>
+            </div>
+
+            <div class="demo-panel">
+              <h3>Sizes and states</h3>
+              <div class="demo-row">
+                <button type="button" class="small">Small</button>
+                <button type="button">Default</button>
+                <button type="button" class="large">Large</button>
+                <button type="button" disabled>Disabled</button>
+                <button type="button" aria-busy="true">Saving</button>
+                <button type="button" aria-label="Add item">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                  Add item
+                </button>
+              </div>
+            </div>
+
+            <div class="demo-panel">
+              <h3>Groups and search</h3>
+              <div role="group">
+                <input type="text" placeholder="Search term" aria-label="Search term" />
+                <button type="button">Search</button>
+              </div>
+              <div role="search">
+                <input type="search" placeholder="Search the docs" aria-label="Search the docs" />
+                <button type="submit">Search</button>
+              </div>
+              <div role="group">
+                <button type="button" class="secondary">Back</button>
+                <button type="button" class="secondary">Next</button>
+                <button type="button" class="contrast">Finish</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Forms -->
+          <section id="forms" class="demo-section">
+            <h2>Forms <small>every input type</small></h2>
+
+            <form class="demo-panel" data-demo-form>
+              <fieldset>
+                <legend>Text inputs</legend>
+                <div class="demo-form-grid">
+                  <div class="demo-field">
+                    <label for="ks-text">Text</label>
+                    <input
+                      id="ks-text"
+                      name="text"
+                      type="text"
+                      placeholder="Jane Doe"
+                      autocomplete="name"
+                    />
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-email">Email</label>
+                    <input
+                      id="ks-email"
+                      name="email"
+                      type="email"
+                      placeholder="jane@example.com"
+                      autocomplete="email"
+                      required
+                    />
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-password">Password</label>
+                    <input
+                      id="ks-password"
+                      name="password"
+                      type="password"
+                      placeholder="••••••••"
+                      autocomplete="current-password"
+                    />
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-url">URL</label>
+                    <input id="ks-url" name="url" type="url" placeholder="https://example.com" />
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-tel">Telephone</label>
+                    <input
+                      id="ks-tel"
+                      name="tel"
+                      type="tel"
+                      placeholder="+60 12 345 6789"
+                      autocomplete="tel"
+                    />
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-number">Number</label>
+                    <input
+                      id="ks-number"
+                      name="number"
+                      type="number"
+                      value="42"
+                      min="0"
+                      max="100"
+                      step="1"
+                    />
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-search">Search</label>
+                    <input id="ks-search" name="search" type="search" placeholder="Search…" />
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-readonly">Readonly</label>
+                    <input id="ks-readonly" type="text" value="Read-only value" readonly />
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-disabled">Disabled</label>
+                    <input id="ks-disabled" type="text" value="Disabled value" disabled />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Dates, colors, files, and ranges</legend>
+                <div class="demo-form-grid">
+                  <div class="demo-field">
+                    <label for="ks-date">Date</label>
+                    <input id="ks-date" name="date" type="date" value="2026-12-07" />
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-time">Time</label>
+                    <input id="ks-time" name="time" type="time" value="16:30" />
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-datetime">Datetime local</label>
+                    <input
+                      id="ks-datetime"
+                      name="datetime"
+                      type="datetime-local"
+                      value="2026-12-07T16:30"
+                    />
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-month">Month</label>
+                    <input id="ks-month" name="month" type="month" value="2026-12" />
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-week">Week</label>
+                    <input id="ks-week" name="week" type="week" value="2026-W49" />
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-color">Color</label>
+                    <input id="ks-color" name="color" type="color" value="#4f46e5" />
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-file">File</label>
+                    <input id="ks-file" name="file" type="file" />
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-range">Range</label>
+                    <input
+                      id="ks-range"
+                      name="range"
+                      type="range"
+                      min="0"
+                      max="100"
+                      value="60"
+                      data-range-output="ks-range-output"
+                    />
+                    <output id="ks-range-output" for="ks-range">60</output>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Select, datalist, and textarea</legend>
+                <div class="demo-form-grid">
+                  <div class="demo-field">
+                    <label for="ks-select">Single select</label>
+                    <select id="ks-select" name="select">
+                      <option value="">Choose a framework</option>
+                      <option>Mirul CSS</option>
+                      <option>Pico CSS</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-multi">Multiple select</label>
+                    <select id="ks-multi" name="multi" multiple size="3">
+                      <option selected>Semantic HTML</option>
+                      <option selected>Modern CSS</option>
+                      <option>Reading mode</option>
+                      <option>Small footprint</option>
+                    </select>
+                  </div>
+                  <div class="demo-field">
+                    <label for="ks-datalist">Datalist</label>
+                    <input
+                      id="ks-datalist"
+                      name="browser"
+                      list="ks-browsers"
+                      placeholder="Type a browser"
+                    />
+                    <datalist id="ks-browsers">
+                      <option value="Chrome"></option>
+                      <option value="Firefox"></option>
+                      <option value="Safari"></option>
+                      <option value="Edge"></option>
+                    </datalist>
+                  </div>
+                </div>
+
+                <label for="ks-textarea">Textarea</label>
+                <textarea
+                  id="ks-textarea"
+                  name="textarea"
+                  rows="3"
+                  placeholder="Write something honest…"
+                ></textarea>
+                <small
+                  >Textareas grow with <code>field-sizing: content</code> where supported.</small
+                >
+              </fieldset>
+
+              <div class="demo-row">
+                <button type="submit">Submit</button>
+                <button type="reset" class="secondary">Reset</button>
+                <button type="button" class="outline">Cancel</button>
+                <button type="button" aria-busy="true" aria-disabled="true">Submitting</button>
+              </div>
+              <p class="demo-muted demo-mini" data-form-status role="status">
+                The form does not navigate; the demo script stops submission.
+              </p>
+            </form>
+          </section>
+
+          <!-- Choices -->
+          <section id="choices" class="demo-section">
+            <h2>Choices <small>checkbox, radio, switch</small></h2>
+            <div class="demo-panel">
+              <fieldset>
+                <legend>Checkboxes</legend>
+                <div class="demo-check-grid">
+                  <label><input type="checkbox" checked /> Checked</label>
+                  <label><input type="checkbox" /> Unchecked</label>
+                  <label><input type="checkbox" disabled /> Disabled</label>
+                  <label><input type="checkbox" checked disabled /> Checked and disabled</label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Radios</legend>
+                <div class="demo-check-grid">
+                  <label><input type="radio" name="plan" value="free" checked /> Free</label>
+                  <label><input type="radio" name="plan" value="pro" /> Pro</label>
+                  <label><input type="radio" name="plan" value="team" /> Team</label>
+                  <label><input type="radio" name="plan" value="off" disabled /> Disabled</label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Switches</legend>
+                <div class="demo-check-grid">
+                  <label><input type="checkbox" role="switch" checked /> Notifications</label>
+                  <label><input type="checkbox" role="switch" /> Weekly digest</label>
+                  <label><input type="checkbox" role="switch" disabled /> Disabled</label>
+                </div>
+              </fieldset>
+
+              <fieldset disabled>
+                <legend>A disabled fieldset</legend>
+                <label for="ks-field-disabled">Everything inside is disabled</label>
+                <input id="ks-field-disabled" type="text" value="Can't touch this" />
+                <button type="button">Nope</button>
+              </fieldset>
+            </div>
+          </section>
+
+          <!-- Validation -->
+          <section id="validation" class="demo-section">
+            <h2>Validation <small>native and ARIA states</small></h2>
+            <form class="demo-panel" data-demo-form>
+              <div class="demo-form-grid">
+                <div class="demo-field">
+                  <label for="ks-required">Required</label>
+                  <input id="ks-required" type="text" required placeholder="This one is required" />
+                  <small>Try submitting this form with the field empty.</small>
+                </div>
+                <div class="demo-field">
+                  <label for="ks-invalid">Invalid</label>
+                  <input id="ks-invalid" type="text" aria-invalid="true" value="Not an email" />
+                  <small>Marked with <code>aria-invalid="true"</code>.</small>
+                </div>
+                <div class="demo-field">
+                  <label for="ks-valid">Valid</label>
+                  <input id="ks-valid" type="text" aria-invalid="false" value="jane@example.com" />
+                  <small>Marked with <code>aria-invalid="false"</code>.</small>
+                </div>
+                <div class="demo-field">
+                  <label for="ks-hint">With a hint</label>
+                  <input id="ks-hint" type="text" placeholder="At least 8 characters" />
+                  <small>Helper text sits directly below the control.</small>
+                </div>
+              </div>
+              <div class="demo-row">
+                <button type="submit">Validate</button>
+                <button type="reset" class="secondary">Reset</button>
+              </div>
+              <p class="demo-muted demo-mini" data-form-status role="status">
+                Submit with the required field empty to see native validation.
+              </p>
+              <p class="demo-muted demo-mini">
+                Mirul styles <code>:user-invalid</code> and <code>aria-invalid</code>, so native
+                constraint validation gets color feedback without custom classes.
+              </p>
+            </form>
+          </section>
+
+          <!-- Tables -->
+          <section id="tables" class="demo-section">
+            <h2>Tables <small>captions, headers, stripes, overflow</small></h2>
+            <div class="demo-panel">
+              <table class="striped">
+                <caption>
+                  Quarterly results
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Quarter</th>
+                    <th scope="col">Revenue</th>
+                    <th scope="col">Growth</th>
+                    <th scope="col">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Q1</th>
+                    <td>$42,000</td>
+                    <td>+12%</td>
+                    <td>Launched the new docs</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Q2</th>
+                    <td>$51,500</td>
+                    <td>+22%</td>
+                    <td>Reading mode shipped</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Q3</th>
+                    <td>$49,200</td>
+                    <td>−4%</td>
+                    <td>Quiet quarter, on purpose</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row">Total</th>
+                    <td>$142,700</td>
+                    <td>+9%</td>
+                    <td>Still shipping</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <div
+              class="demo-panel overflow-auto"
+              tabindex="0"
+              role="region"
+              aria-label="Wide table, scrollable"
+            >
+              <table style="min-width: 46rem">
+                <caption>
+                  Wide table inside
+                  <code>.overflow-auto</code>
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Token</th>
+                    <th scope="col">Role</th>
+                    <th scope="col">Light</th>
+                    <th scope="col">Dark</th>
+                    <th scope="col">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><code>--m-primary</code></th>
+                    <td>Accent</td>
+                    <td>oklch(52% .16 250)</td>
+                    <td>oklch(74% .13 250)</td>
+                    <td>Change <code>--m-hue</code> to re-tint</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--m-bg</code></th>
+                    <td>Page</td>
+                    <td>oklch(99% .004 250)</td>
+                    <td>oklch(16% .015 250)</td>
+                    <td>Also warms in reading mode</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--m-text</code></th>
+                    <td>Body copy</td>
+                    <td>oklch(28% .02 250)</td>
+                    <td>oklch(93% .008 250)</td>
+                    <td>AA or better on the page</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Cards -->
+          <section id="cards" class="demo-section">
+            <h2>Cards <small>article and .card</small></h2>
+            <div class="grid">
+              <article>
+                <img
+                  class="demo-card-media"
+                  src="assets/cover.svg"
+                  alt="Abstract purple and teal gradient"
+                />
+                <h3 style="margin-block-start: 1rem">Image card</h3>
+                <p class="demo-muted">
+                  A media block, a heading, body copy, and a footer. The footer actions line up with
+                  the card padding.
+                </p>
+                <footer>
+                  <a role="button" class="outline" href="#cards">Read more</a>
+                </footer>
+              </article>
+
+              <article>
+                <header>
+                  <h3>Header card</h3>
+                </header>
+                <p class="demo-muted">
+                  Card headers and footers get a subtle surface and a divider. They are direct
+                  children of the card.
+                </p>
+                <p>
+                  <span class="demo-badge">New</span>
+                  <span class="demo-badge demo-badge--neutral">v0.1</span>
+                </p>
+                <footer>
+                  <button type="button" class="small">Action</button>
+                </footer>
+              </article>
+
+              <article class="card">
+                <h3>.card alias</h3>
+                <p class="demo-muted">
+                  Prefer a class? <code>.card</code> is an alias for the same card styling, useful
+                  when you cannot use <code>article</code>.
+                </p>
+                <p class="demo-muted demo-mini">Last updated 7 Dec 2026</p>
+              </article>
+            </div>
+
+            <article>
+              <header>
+                <h3>Full-width card</h3>
+                <p class="demo-muted demo-mini">With a header and a footer</p>
+              </header>
+              <p>
+                Cards are one of the few structural classes. Everything else is plain HTML. Use
+                <code>.grid</code> when you want an auto-responsive set of columns.
+              </p>
+              <footer>
+                <div class="demo-row">
+                  <button type="button" class="small">Save</button>
+                  <button type="button" class="small outline">Cancel</button>
+                </div>
+              </footer>
+            </article>
+          </section>
+
+          <!-- Accordion -->
+          <section id="accordion" class="demo-section">
+            <h2>Accordion <small>details and summary</small></h2>
+            <div class="demo-panel">
+              <details open>
+                <summary>What does “class-light” mean?</summary>
+                <p class="demo-muted">
+                  Most styles come from element selectors. Classes are reserved for layout and a
+                  handful of components, so normal HTML looks finished by default.
+                </p>
+              </details>
+
+              <details>
+                <summary>Does it work without JavaScript?</summary>
+                <p class="demo-muted">
+                  Yes. Light and dark mode follow the operating system, and reading mode works by
+                  adding <code>data-reading</code> to <code>&lt;html&gt;</code>. The script only
+                  adds toggles, persistence, and dialog helpers.
+                </p>
+              </details>
+
+              <details>
+                <summary>Nested accordion</summary>
+                <p class="demo-muted">Accordions can contain other components.</p>
+                <details>
+                  <summary>An inner detail</summary>
+                  <p class="demo-muted">
+                    The chevron rotates independently and the open state animates where the browser
+                    supports <code>::details-content</code>.
+                  </p>
+                </details>
+              </details>
+
+              <details>
+                <summary>
+                  A very long summary that wraps onto more than one line on narrow screens, just to
+                  make sure the chevron does not get lost
+                </summary>
+                <p class="demo-muted">
+                  The summary is a flex row with a gap, so long labels wrap while the chevron stays
+                  at the end.
+                </p>
+              </details>
+            </div>
+          </section>
+
+          <!-- Dropdown -->
+          <section id="dropdown" class="demo-section">
+            <h2>Dropdown <small>details.dropdown</small></h2>
+            <div class="demo-panel">
+              <div class="demo-row">
+                <details class="dropdown">
+                  <summary>Choose a fruit</summary>
+                  <ul>
+                    <li><a href="#dropdown">Apple</a></li>
+                    <li><a href="#dropdown">Banana</a></li>
+                    <li><a href="#dropdown" aria-current="true">Cherry</a></li>
+                    <li><a href="#dropdown">Dragon fruit</a></li>
+                  </ul>
+                </details>
+
+                <details class="dropdown">
+                  <summary role="button" class="outline">Actions</summary>
+                  <ul>
+                    <li><a href="#dropdown">Edit</a></li>
+                    <li><a href="#dropdown">Duplicate</a></li>
+                    <li><a href="#dropdown">Archive</a></li>
+                    <li><a href="#dropdown">Delete</a></li>
+                  </ul>
+                </details>
+
+                <details class="dropdown">
+                  <summary role="button" class="contrast small">Small menu</summary>
+                  <ul>
+                    <li><a href="#dropdown">One</a></li>
+                    <li><a href="#dropdown">Two</a></li>
+                    <li><a href="#dropdown">Three</a></li>
+                  </ul>
+                </details>
+              </div>
+              <p class="demo-muted demo-mini" style="margin-block-start: 1rem">
+                The menu closes when you click outside because an open
+                <code>details</code> renders a full-screen, invisible backdrop.
+              </p>
+            </div>
+          </section>
+
+          <!-- Navigation -->
+          <section id="navigation" class="demo-section">
+            <h2>Navigation <small>nav, breadcrumbs, sidebar</small></h2>
+            <div class="demo-panel">
+              <nav aria-label="Example main navigation">
+                <ul>
+                  <li><a href="#navigation" aria-current="page">Dashboard</a></li>
+                  <li><a href="#navigation">Projects</a></li>
+                  <li><a href="#navigation">Reports</a></li>
+                </ul>
+                <ul>
+                  <li><a href="#navigation">Settings</a></li>
+                  <li><a href="#navigation">Sign out</a></li>
+                </ul>
+              </nav>
+            </div>
+
+            <div class="demo-panel">
+              <nav aria-label="breadcrumb">
+                <ol>
+                  <li><a href="#navigation">Home</a></li>
+                  <li><a href="#navigation">Library</a></li>
+                  <li><a href="#navigation">Components</a></li>
+                  <li><a href="#navigation" aria-current="page">Navigation</a></li>
+                </ol>
+              </nav>
+            </div>
+
+            <div class="demo-panel">
+              <nav aria-label="Example navigation with dropdown">
+                <ul>
+                  <li><a href="#navigation">Overview</a></li>
+                  <li>
+                    <details class="dropdown">
+                      <summary>More</summary>
+                      <ul>
+                        <li><a href="#navigation">Changelog</a></li>
+                        <li><a href="#navigation">Roadmap</a></li>
+                        <li><a href="#navigation">License</a></li>
+                      </ul>
+                    </details>
+                  </li>
+                </ul>
+                <ul>
+                  <li><button type="button" class="small outline">Sign in</button></li>
+                </ul>
+              </nav>
+            </div>
+
+            <div class="demo-panel">
+              <h3>Sidebar</h3>
+              <aside aria-label="Sidebar example">
+                <nav aria-label="Example sidebar">
+                  <ul>
+                    <li><a href="#navigation" aria-current="page">Getting started</a></li>
+                    <li><a href="#navigation">Layout</a></li>
+                    <li><a href="#navigation">Forms</a></li>
+                    <li><a href="#navigation">Components</a></li>
+                  </ul>
+                </nav>
+              </aside>
+            </div>
+          </section>
+
+          <!-- Dialog -->
+          <section id="dialog" class="demo-section">
+            <h2>Dialog <small>native modal and light dismiss</small></h2>
+            <div class="demo-panel">
+              <p class="demo-muted">
+                Uses the native <code>&lt;dialog&gt;</code> element. The framework styles the
+                backdrop, enter animation, and card layout.
+              </p>
+              <div class="demo-row">
+                <button type="button" data-dialog-open="#demo-dialog">Open dialog</button>
+                <button type="button" class="outline" data-dialog-open="#demo-dialog-form">
+                  Open form dialog
+                </button>
+              </div>
+            </div>
+
+            <dialog id="demo-dialog" closedby="any" aria-labelledby="demo-dialog-title">
+              <article>
+                <header>
+                  <h3 id="demo-dialog-title">Dialog title</h3>
+                  <button class="close" type="button" data-dialog-close aria-label="Close">
+                    &times;
+                  </button>
+                </header>
+                <p>
+                  This is a native modal. <kbd>Esc</kbd> closes it, focus is trapped, and clicking
+                  the backdrop dismisses it because of <code>closedby="any"</code>.
+                </p>
+                <div class="demo-field">
+                  <label for="demo-dialog-name">Name</label>
+                  <input id="demo-dialog-name" type="text" placeholder="Your name" />
+                </div>
+                <footer>
+                  <button type="button" class="secondary" data-dialog-close>Cancel</button>
+                  <button type="button" data-dialog-close>Confirm</button>
+                </footer>
+              </article>
+            </dialog>
+
+            <dialog id="demo-dialog-form" aria-labelledby="demo-dialog-form-title">
+              <form method="dialog">
+                <h3 id="demo-dialog-form-title">A form dialog</h3>
+                <p class="demo-muted">
+                  A <code>&lt;form method="dialog"&gt;</code> closes the dialog with the value of
+                  the pressed button.
+                </p>
+                <label for="demo-dialog-email">Email</label>
+                <input id="demo-dialog-email" type="email" placeholder="you@example.com" />
+                <div class="demo-row" style="justify-content: flex-end; margin-block-start: 1rem">
+                  <button type="submit" value="cancel" class="secondary">Cancel</button>
+                  <button type="submit" value="save">Save</button>
+                </div>
+              </form>
+            </dialog>
+          </section>
+
+          <!-- Status -->
+          <section id="status" class="demo-section">
+            <h2>Status <small>progress, meter, busy states</small></h2>
+            <div class="demo-panel">
+              <label for="demo-progress">Determinate progress</label>
+              <progress id="demo-progress" value="68" max="100">68%</progress>
+
+              <label for="demo-progress-indeterminate">Indeterminate progress</label>
+              <progress id="demo-progress-indeterminate"></progress>
+
+              <label for="demo-meter">Meter</label>
+              <meter id="demo-meter" value="0.7" min="0" max="1" low="0.3" high="0.8" optimum="0.9">
+                70%
+              </meter>
+
+              <hr />
+
+              <div class="demo-row">
+                <button type="button" aria-busy="true">Saving</button>
+                <span aria-busy="true" class="demo-muted">Fetching data…</span>
+                <a href="#status" aria-busy="true">Loading link</a>
+              </div>
+              <p class="demo-muted demo-mini" style="margin-block-start: 1rem">
+                <code>aria-busy="true"</code> renders a theme-aware spinner with a currentColor
+                border, so it works in both themes and inside buttons.
+              </p>
+            </div>
+          </section>
+
+          <!-- Tooltips -->
+          <section id="tooltips" class="demo-section">
+            <h2>Tooltips <small>data-tooltip and placement</small></h2>
+            <div class="demo-panel">
+              <p>
+                Hover or focus <span data-tooltip="A CSS-only tooltip">this term</span>
+                or the buttons below. Tooltips also work on buttons and links.
+              </p>
+              <div class="demo-tooltip-row">
+                <button type="button" data-tooltip="Top placement">Top</button>
+                <button type="button" data-tooltip="Bottom placement" data-placement="bottom">
+                  Bottom
+                </button>
+                <button type="button" data-tooltip="Left placement" data-placement="left">
+                  Left
+                </button>
+                <button type="button" data-tooltip="Right placement" data-placement="right">
+                  Right
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Media -->
+          <section id="media" class="demo-section">
+            <h2>Media <small>img, picture, video, audio, iframe, canvas, svg</small></h2>
+
+            <figure>
+              <img
+                src="assets/cover.svg"
+                alt="Abstract purple, indigo, and teal gradient artwork"
+              />
+              <figcaption>Images scale down with the container and never overflow.</figcaption>
+            </figure>
+
+            <figure>
+              <picture>
+                <source media="(min-width: 700px)" srcset="assets/cover.svg" />
+                <img
+                  src="assets/diagram.svg"
+                  alt="Diagram showing semantic HTML feeding modern CSS and three presentation modes"
+                />
+              </picture>
+              <figcaption>
+                A <code>&lt;picture&gt;</code> element: the diagram replaces the cover on narrow
+                screens.
+              </figcaption>
+            </figure>
+
+            <div class="demo-panel">
+              <h3>Video</h3>
+              <video controls preload="none" poster="assets/cover.svg" width="640" height="360">
+                <source
+                  src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                  type="video/mp4"
+                />
+                <track
+                  kind="captions"
+                  src="assets/captions.vtt"
+                  srclang="en"
+                  label="English"
+                  default
+                />
+                <p>Your browser does not support the video element.</p>
+              </video>
+              <p class="demo-muted demo-mini">
+                A public CC0 sample is used here; the poster keeps the layout intact offline.
+              </p>
+            </div>
+
+            <div class="demo-panel">
+              <h3>Audio</h3>
+              <audio controls src="assets/tone.wav">
+                Your browser does not support the audio element.
+              </audio>
+              <p class="demo-muted demo-mini">
+                A short generated tone ships with the example, so this works offline.
+              </p>
+            </div>
+
+            <div class="demo-panel">
+              <h3>Iframe</h3>
+              <iframe
+                src="embed.html"
+                title="Embedded Mirul CSS example"
+                height="340"
+                loading="lazy"
+              ></iframe>
+            </div>
+
+            <div class="demo-panel">
+              <h3>Canvas and inline SVG</h3>
+              <canvas
+                id="demo-canvas"
+                width="640"
+                height="180"
+                role="img"
+                aria-label="Demo bar chart drawn with canvas"
+              >
+                Your browser does not support the canvas element.
+              </canvas>
+              <svg
+                viewBox="0 0 640 120"
+                width="100%"
+                height="120"
+                role="img"
+                aria-label="Decorative inline SVG"
+              >
+                <defs>
+                  <linearGradient id="svg-grad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="currentColor" stop-opacity="0.85" />
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0.2" />
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="30" width="300" height="60" rx="30" fill="url(#svg-grad)" />
+                <circle
+                  cx="430"
+                  cy="60"
+                  r="34"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-dasharray="8 8"
+                />
+                <path d="M500 90l40-60 40 60z" fill="none" stroke="currentColor" stroke-width="3" />
+                <text
+                  x="20"
+                  y="112"
+                  fill="currentColor"
+                  font-size="12"
+                  font-family="var(--m-font-mono)"
+                >
+                  inline SVG inherits currentColor
+                </text>
+              </svg>
+            </div>
+          </section>
+
+          <!-- Code -->
+          <section id="code" class="demo-section">
+            <h2>Code <small>pre, code, kbd, samp, var</small></h2>
+            <div class="demo-panel">
+              <p>
+                Use <kbd>Ctrl</kbd> + <kbd>K</kbd> to open the palette. The output was
+                <samp>ok</samp>, and the variable is <var>--m-primary</var>.
+              </p>
+              <pre tabindex="0"><code>&lt;article&gt;
+  &lt;header&gt;
+    &lt;h3&gt;A semantic card&lt;/h3&gt;
+  &lt;/header&gt;
+  &lt;p&gt;No classes required.&lt;/p&gt;
+  &lt;footer&gt;
+    &lt;button type="button"&gt;Action&lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+              <p class="demo-muted demo-mini">
+                <code>pre</code> scrolls horizontally and uses a themed code surface; inline
+                <code>code</code>, <code>kbd</code>, and <code>samp</code> get a small chip.
+              </p>
+            </div>
+          </section>
+
+          <!-- Layout -->
+          <section id="layout" class="demo-section">
+            <h2>Layout <small>container, grid, overflow-auto</small></h2>
+
+            <div class="demo-panel">
+              <h3>Container</h3>
+              <div class="container demo-outline">
+                <code>.container</code> is centered and capped at
+                <code>--m-content-width</code> (74rem by default), with fluid gutters.
+              </div>
+            </div>
+
+            <div class="demo-panel">
+              <h3>Grid</h3>
+              <div class="grid" style="--m-grid-min: 9rem">
+                <div class="demo-frame">1</div>
+                <div class="demo-frame">2</div>
+                <div class="demo-frame">3</div>
+                <div class="demo-frame">4</div>
+                <div class="demo-frame">5</div>
+                <div class="demo-frame">6</div>
+              </div>
+              <p class="demo-muted demo-mini">
+                <code>.grid</code> uses
+                <code>repeat(auto-fit, minmax(min(var(--m-grid-min), 100%), 1fr))</code>, so it
+                wraps without media queries.
+              </p>
+            </div>
+
+            <div class="demo-panel">
+              <h3>Overflow</h3>
+              <div
+                class="overflow-auto"
+                tabindex="0"
+                role="region"
+                aria-label="Wide example, scrollable"
+              >
+                <div style="min-width: 40rem" class="demo-outline">
+                  A wide block inside <code>.overflow-auto</code>. Scroll sideways on narrow
+                  screens.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Utilities -->
+          <section id="utilities" class="demo-section">
+            <h2>Utilities <small>small helpers, accessibility</small></h2>
+            <div class="demo-panel">
+              <p class="text-center">This paragraph is centered.</p>
+              <p class="text-muted">This paragraph is muted.</p>
+              <p hidden>This paragraph has the <code>hidden</code> attribute.</p>
+              <p>
+                A <a href="#utilities" aria-disabled="true">link with aria-disabled</a>
+                is styled as unavailable.
+              </p>
+              <p class="visually-hidden">
+                This text is available to screen readers but visually hidden.
+              </p>
+              <p class="demo-muted demo-mini">
+                Also included: reduced-motion handling, higher-contrast borders, forced-colors
+                fallbacks, print styles, and a skip link in the demo chrome.
+              </p>
+              <p dir="rtl" lang="ar">
+                هذا النص يوضح دعم الاتجاه من اليمين إلى اليسار باستخدام الخصائص المنطقية.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="demo-footer" data-reading-hide>
+      <div class="demo-footer__inner">
+        <p>
+          &copy; <span data-year>2026</span> Mirul CSS. An independent fork of
+          <a href="https://picocss.com">Pico CSS</a>, MIT licensed.
+        </p>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="reading.html">Reading demo</a></li>
+            <li><a href="../LICENSE.md">License</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <button class="demo-reader-fab" type="button" data-reading-toggle aria-pressed="false">
+      <svg
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span class="demo-when-off">Reading mode</span>
+      <span class="demo-when-on">Exit reading</span>
+    </button>
+
+    <script src="example.js"></script>
+  </body>
+</html>
